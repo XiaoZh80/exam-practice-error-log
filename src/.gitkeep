@@ -1,0 +1,5 @@
+# Keeps the empty src/ folder in Git until the first Java sources arrive.
+# Planned files (no package declarations):
+#   M2: Main.java, ErrorEntry.java
+#   M4: ErrorStorage.java
+# Delete this file once real source files exist.

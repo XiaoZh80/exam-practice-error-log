@@ -1,0 +1,16 @@
+# Compiled output (javac -d out)
+out/
+*.class
+
+# Personal study log: never commit real data
+errors.tsv
+
+# Temporary files left behind by an interrupted save
+errors-*.tmp
+
+# Editor and OS clutter
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
