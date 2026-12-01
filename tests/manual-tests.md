@@ -187,3 +187,7 @@ Seven isolated checks passed on Linux with JDK 17.0.21.1. See [m3.json](results/
 ## M6 — Summary
 
 38 checks passed on Linux / JDK 17.0.21.1; see [m6.json](results/m6.json). Summary combines case-insensitive topics, ranks by descending unreviewed count and alphabetical ties, reflects Review immediately, and excludes reviewed/other-course entries. Empty, unknown-course and EOF paths passed.
+
+## M7 — MVP regression
+
+The full MVP harness completed 38 checks with zero failures on Linux / JDK 17.0.21.1 (see m6.json). Startup, Add, List, Review, Summary, restart, validation and save-failure recovery were exercised. Filtering was not yet implemented at this point. The next check clones this committed MVP into a separate directory and follows the documented compile/run path.

@@ -1,249 +1,150 @@
 # Exam Practice Error Log
 
-A small Java terminal app for logging missed practice questions and identifying topics that need more review.
+A small Java terminal app that records missed practice questions and ranks topics by their remaining unreviewed mistakes.
 
-> **Status: early development — M6 implemented and basic checks passed.** The app currently supports a terminal menu and adding mistakes with unique IDs and input validation. Add and List are available, and entries now persist in errors.tsv. Mark reviewed and topic summaries are available; filtering is planned.
+> **Status: MVP implemented and tested.** Add, List, Review, Summary and local persistence work. Filtering is the next planned enhancement. The owner-created diagram and recorded demo are pending.
 
-This is a personal project by Xiao Zhou. The planned App v1.0 behavior is specified in PRD v1.2.
+A personal project by Xiao Zhou.
 
 ## The Problem
 
-Practice mistakes end up scattered across worksheets, notes and browser tabs. By exam week, it can be hard to remember what went wrong or which topics need another look.
-
-Exam Practice Error Log aims to keep those mistakes in one local file and rank topics by their number of unreviewed entries. This helps users decide where to start their next study session.
+Practice mistakes get scattered across worksheets, notes and browser tabs. Before an exam, it can be hard to remember what went wrong or which topics need another look. This app keeps a local log and counts unreviewed entries by topic so the next study session has a clear starting point.
 
 ## How It Works
 
-### Available Now
+The app loads `errors.tsv` before showing the menu. Add a course, topic and note, list the entries, revisit the original question outside the app, then mark its ID reviewed. Summary ranks unreviewed topics within one course. Successful Add and Review actions are saved before confirmation, so they survive a restart.
 
-1. Start the app to open the terminal menu.
+Current menu:
 
-2. Choose **1** to add a mistake.
+```text
+1. Add a mistake
+2. List mistakes
+3. Mark a mistake reviewed
+4. Show topic summary
+5. Exit
+```
 
-3. Enter a course, topic and short note.
-
-4. The app assigns a unique ID and an initial Unreviewed status.
-
-5. Add more entries or choose **5** to exit.
-
-Blank fields and tabs are rejected. Invalid menu choices display an error and return to the menu.
-
-Every successful Add is saved before confirmation. Invalid existing logs stop startup without being overwritten.
-
-### Planned App v1.0 Workflow
-
-- **Add:** record a course, topic and note.
-
-- **List:** display every entry with its ID and review status.
-
-- **Mark reviewed:** update an entry after revisiting the original question outside the app.
-
-- **Summary:** rank topics within one course by unreviewed count.
-
-- **Filter:** find entries by course, topic and review status.
-
-- **Persistence:** save successful changes to errors.tsv and load them at startup.
-
-Filtering will be developed on its own feature branch after the MVP works.
-
-### System Diagram
-
-Pending. Xiao Zhou will create the diagram in a diagramming tool, export it to `docs/system-diagram.png`, and keep the editable source in `docs/`.
-
-The diagram will be embedded here when available and updated to match the implementation.
-
-### Design Decisions
-
-- **Review is one-way.** The planned release keeps reviewed entries and their notes. Deletion and undo-review are outside its scope.
-
-- **Counts represent log entries.** Topic counts are not error rates or exam scores. Repeated mistakes count as separate entries.
-
-- **Reviewed means revisited.** It does not mean the topic has been mastered.
-
-- **Offline and local.** The app uses no accounts, cloud services or network access.
-
-- **One instance at a time.** Once file storage is implemented, two copies writing the same file could overwrite each other's changes.
+**System diagram: pending.** Xiao Zhou will draw it in a diagramming tool, export `docs/system-diagram.png`, and keep the editable source in `docs/`. Once available, embed the exported image here. The diagram should match the released implementation.
 
 ## Tech Stack
 
-- Java 17 compatible source
-
-- Java standard library only
-
-- Scanner for terminal input
-
-- ArrayList for the current in-memory collection
-
-- Git and GitHub for version control
-
-- Windows PowerShell or another terminal
-
-- Planned local UTF-8 TSV storage in errors.tsv
-
-- No Maven, Gradle or external libraries
+- Java 17 compatible source; standard library only
+- Scanner for terminal input and ArrayList for the active log
+- HashMap and sorting for topic counts
+- UTF-8 tab-separated file storage
+- Git and GitHub
+- No Maven, Gradle, database, server, API key or internet connection needed to run the app
 
 ## Setup and Usage
 
-### Prerequisites
-
-Install:
-
-- JDK 17 or newer, including the javac compiler
-
-- Git
-
-Check your installation:
+Install a JDK 17 or newer that supports `--release 17`, plus Git. Both `java` and `javac` must be on PATH.
 
 ```bash
-
 java -version
-
 javac -version
-
 git --version
-
 ```
 
-### Clone the Repository
+Clone and enter the repository:
 
 ```bash
-
 git clone https://github.com/XiaoZh80/exam-practice-error-log.git
-
 cd exam-practice-error-log
-
 ```
 
-### Compile and Run the Current Version
-
-Run these commands from the repository root:
+Compile and run from the repository root. These commands work in PowerShell and Bash:
 
 ```bash
-
 javac --release 17 -encoding UTF-8 -d out src/Main.java src/ErrorEntry.java src/ErrorStorage.java
-
 java -cp out Main
-
 ```
 
-The compile command places generated class files in `out/`.
+The compile step produces files in `out/`. Keep running from this directory because `errors.tsv` is resolved relative to the current working directory. No data file is created until the first successful change.
 
-The current version has been checked on Windows PowerShell 5.1 with JDK 26.0.1, compiling with `--release 17`. A separate run on JDK 17 has not yet been performed.
+### Example
 
-### Example Session
-
-The following example shows observed input and output:
+Choose Add and enter these fictional values:
 
 ```text
-
-Exam Practice Error Log
-
-Entries are kept in memory only for now.
-
-1. Add a mistake
-
-0. Exit
-
-Choose an option: 1
-
 Course: Calculus I
-
 Topic: Chain Rule
-
-Note: Practice Q7
-
-Mistake added. ID: 1
-
-1. Add a mistake
-
-0. Exit
-
-Choose an option: 0
-
-Goodbye.
-
+Note: Practice 1 Q4
+Saved entry 1.
 ```
 
-Entries survive exit and restart in the same working directory.
+Choose List:
 
-## Repository Layout
+```text
+ID: 1 | Course: Calculus I | Topic: Chain Rule | Note: Practice 1 Q4 | Status: Unreviewed
+```
 
-- `README.md` — project overview, setup instructions and roadmap
+Summary for `calculus i` shows:
 
-- `.gitignore` — excludes generated files and personal log data
+```text
+chain rule: 1 unreviewed
+```
 
-- `src/Main.java` — terminal menu, input validation and in-memory Add
+Review ID `1`, then exit and restart. List retains that entry with `Status: Reviewed`.
 
-- `src/ErrorEntry.java` — one mistake's ID, course, topic, note and review status
+## Data and Behavior
 
-- `tests/manual-tests.md` — acceptance scenarios and observed test results
+- IDs are stable positive integers; new IDs use the largest existing ID plus one. The ID limit blocks Add while keeping other actions available.
+- Course, topic and note are required. Surrounding spaces are trimmed; capitalization and internal spacing are retained. Tabs and line breaks are not valid stored field content.
+- Review is one-way. Entries are retained, with no deletion or undo-review.
+- Summary compares course and topic labels without case sensitivity and ranks counts descending, then topic names alphabetically for ties.
+- Counts measure unreviewed log entries, not error rates or exam scores. Reviewed means revisited, not mastered. Repeated mistakes are separate entries.
+- Missing, zero-byte and header-only logs start empty. Wrong headers, blank data rows, invalid IDs, duplicate IDs, wrong column counts and invalid flags stop startup with an explanation. Invalid files are not silently repaired or overwritten.
+- Loaded text is trimmed in memory without rewriting the file. The next successful change writes the canonical values.
+- Saves validate the proposed list, write a temporary file in the same directory, close it, then replace the destination. Memory and the next ID change only after successful saving.
+- An atomic move is attempted first. If the filesystem specifically reports that atomic moves are unsupported, replacement is retried without that option. This fallback is not a backup or a guarantee against every disk/power failure.
+- Read-only actions and repeated or invalid Review do not rewrite the file. End-of-input exits without completing a partial action.
+- All data stays offline. Run one instance at a time; simultaneous writers can overwrite each other's work. Back up personal logs yourself.
 
-- `docs/README.md` — index of planning assets
+The TSV header is `id`, `course`, `topic`, `note`, `reviewed`, separated by actual tabs. Boolean values are lowercase `true` and `false`.
 
-- `docs/feature-prioritization-matrix.md` — reviewed feature priorities
+## Source and Planning
 
-`src/ErrorStorage.java` loads and validates TSV data, then saves changes using a temporary file and replacement.
+- `src/Main.java`: menu, prompts, actions and active state
+- `src/ErrorEntry.java`: immutable entry, field/ID validation and reviewed copy
+- `src/ErrorStorage.java`: TSV loading, validation and file replacement
+- [Feature-prioritization matrix](docs/feature-prioritization-matrix.md)
+- [Test evidence](tests/manual-tests.md)
+- [Planning assets](docs/README.md)
 
-Git ignores `out/`, `*.class`, `errors.tsv` and `errors-*.tmp`, along with common editor and operating-system files.
-
-Once storage is implemented, errors.tsv will be read and written in the current working directory. Run the app from the repository root to use a consistent location.
-
-## Planning
-
-The [feature-prioritization matrix](docs/feature-prioritization-matrix.md) has been reviewed and approved by Xiao Zhou.
-
-It separates the MVP, scheduled improvements, tasks handled by the Java standard library and excluded ideas.
+Git ignores generated class files, `out/`, personal `errors.tsv` files and `errors-*.tmp` files.
 
 ## Testing
 
-Observed M2 checks passed for:
+Linux / JDK 17 automated evidence covers normal actions, persistence, invalid input, malformed logs and failed saves. Historical Windows / PowerShell 5.1 / JDK 26.0.1 checks cover early Add/List versions; the completed MVP has not yet been retested on Windows.
 
-- Compilation with --release 17
+With Python 3.9+ available for the optional development harness:
 
-- Startup and menu display
+```bash
+python tests/run_tests.py --stage mvp
+```
 
-- Adding two entries with IDs 1 and 2
-
-- Rejecting a blank course and prompting again
-
-- Rejecting an invalid menu choice
-
-- Exiting normally
-
-Full acceptance scenarios and additional edge cases remain untested. See [manual test results](tests/manual-tests.md) for details.
+The harness recompiles the Java sources and uses disposable directories, leaving your personal log untouched. The app itself needs only Java. Full transcripts and source hashes are in `tests/results/`. An unsupported-filesystem atomic-move fallback and power-loss recovery have not been tested.
 
 ## Roadmap
 
-### MVP
-
-- [x] M1: Repository, folders, initial README, feature-prioritization matrix and ignore rules
-
-- [x] M2: Terminal menu and in-memory Add with ErrorEntry
-
+- [x] M1: Public repository, folders, initial README, priorities and ignore rules
+- [x] M2: Menu and in-memory Add
 - [x] M3: List entries with IDs and review status
+- [x] M4: Validated TSV loading and saving
+- [x] M5: Persistent one-way Review by ID
+- [x] M6: Ranked topic Summary by course
+- [x] M7: MVP regression checks and runnable documentation
+- [ ] F1: Filter by course, topic and status on `feature/filter-mistakes`
+- [ ] Verify the enhancement and MVP before merging
+- [ ] Owner-created system diagram and editable source
+- [ ] Recorded demo and final Windows verification
+- [ ] Publish and verify the complete release from GitHub
 
-- [x] M4: TSV loading and saving with validation
+Future possibilities:
 
-- [x] M5: Mark a mistake reviewed by ID
-
-- [x] M6: Rank unreviewed topics by course
-
-- [ ] M7: Full MVP checks and documentation
-
-### App v1.0 Enhancement and Release
-
-- [ ] F1: Filter by course, topic and review status on feature/filter-mistakes
-
-- [ ] Verify filtering works and the original MVP still works before merging
-
-- [ ] R1: Merge, update documentation, record the demo and verify a fresh clone
-
-### Future Possibilities
-
-- [ ] Dates on entries with weekly summaries
-
+- [ ] Dates with weekly summaries
 - [ ] Editing saved entry text
 
 ## Demo
 
-Pending. A 3–4 minute walkthrough video will be linked here after release.
+Pending: Xiao Zhou will record and link a 3–4 minute walkthrough showing the app, persistence, code decisions and actual development history.
