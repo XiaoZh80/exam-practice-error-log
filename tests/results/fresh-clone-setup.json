@@ -1,0 +1,21 @@
+{
+  "source": "Fresh local clone of completed main; not the unpushed public GitHub version",
+  "commit": "394d95b9fd4b5150e4b014eeac0dae5ff053f7b8",
+  "compile_command": [
+    "javac",
+    "--release",
+    "17",
+    "-encoding",
+    "UTF-8",
+    "-d",
+    "out",
+    "src/Main.java",
+    "src/ErrorEntry.java",
+    "src/ErrorStorage.java"
+  ],
+  "first_launch_stdout": "Exam Practice Error Log\n\n1. Add a mistake\n2. List mistakes\n3. Mark a mistake reviewed\n4. Show topic summary\n5. Filter mistakes\n6. Exit\nChoose an option: No mistakes logged yet.\n\n1. Add a mistake\n2. List mistakes\n3. Mark a mistake reviewed\n4. Show topic summary\n5. Filter mistakes\n6. Exit\nChoose an option: Goodbye.\n",
+  "elapsed_clone_compile_launch_seconds": 1.149,
+  "result": "PASS",
+  "prerequisites": "Git and JDK 17 already available",
+  "public_github_check": "Pending push and owner verification"
+}

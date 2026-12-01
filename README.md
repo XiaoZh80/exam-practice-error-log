@@ -2,7 +2,7 @@
 
 A small Java terminal app that records missed practice questions and ranks topics by their remaining unreviewed mistakes.
 
-> **Status: software implemented; release assets pending.** Add, List, Review, Summary, Filter and persistence work. The feature branch passed 56 automated checks, including the original MVP. The owner-created diagram, recorded demo, final Windows run and publication remain pending.
+> **Status: software implemented; release assets pending.** Add, List, Review, Summary, Filter and persistence work. The feature branch, merged main and a fresh local clone each passed 56 automated checks, including the original MVP. The owner-created diagram, recorded demo, final Windows run and publication remain pending.
 
 A personal project by Xiao Zhou.
 
@@ -130,7 +130,7 @@ With Python 3.9+ available for the optional development harness:
 python tests/run_tests.py
 ```
 
-The harness recompiles the Java sources and uses disposable directories, leaving your personal log untouched. The app itself needs only Java. Full transcripts and source hashes are in `tests/results/`. An unsupported-filesystem atomic-move fallback and power-loss recovery have not been tested.
+The harness recompiles the Java sources and uses disposable directories, leaving your personal log untouched. Historical --stage options belong to the corresponding older milestone snapshots; use the default full suite on the current code. The app itself needs only Java. Full transcripts and source hashes are in `tests/results/`. A fresh local clone reached the first working launch in 1.149 seconds with Git/JDK already installed; public GitHub verification still awaits publishing the completed commits. An unsupported-filesystem atomic-move fallback and power-loss recovery have not been tested.
 
 ## Roadmap
 
@@ -143,6 +143,7 @@ The harness recompiles the Java sources and uses disposable directories, leaving
 - [x] M7: MVP regression checks and runnable documentation
 - [x] F1: Filter by course, topic and status on `feature/filter-mistakes`
 - [x] Verify the enhancement and MVP before merging
+- [x] Merge the feature and repeat checks on main and a fresh local clone
 - [ ] Owner-created system diagram and editable source
 - [ ] Recorded demo and final Windows verification
 - [ ] Publish and verify the complete release from GitHub
