@@ -27,6 +27,7 @@ public class Main {
                 System.out.println();
                 System.out.println("1. Add a mistake");
                 System.out.println("2. List mistakes");
+                System.out.println("3. Mark a mistake reviewed");
                 System.out.println("0. Exit");
                 System.out.print("Choose an option: ");
 
@@ -39,6 +40,7 @@ public class Main {
                 switch (choice) {
                     case "1" -> running = addMistake(scanner);
                     case "2" -> listMistakes();
+                    case "3" -> running = markReviewed(scanner);
                     case "0" -> running = false;
                     default -> System.out.println("Invalid choice.");
                 }
@@ -78,6 +80,38 @@ public class Main {
         nextId++;
 
         System.out.println("Saved entry " + entry.getId() + ".");
+        return true;
+    }
+
+    private static boolean markReviewed(Scanner scanner) {
+        System.out.print("Entry ID: ");
+        if (!scanner.hasNextLine()) {
+            return false;
+        }
+        int id;
+        try {
+            id = ErrorEntry.parseId(scanner.nextLine().trim());
+        } catch (IllegalArgumentException error) {
+            System.out.println("Invalid ID.");
+            return true;
+        }
+
+        for (int index = 0; index < entries.size(); index++) {
+            ErrorEntry entry = entries.get(index);
+            if (entry.getId() == id) {
+                if (entry.isReviewed()) {
+                    System.out.println("Entry " + id + " is already reviewed.");
+                    return true;
+                }
+                ArrayList<ErrorEntry> proposed = new ArrayList<>(entries);
+                proposed.set(index, entry.withReviewed());
+                if (saveChange(proposed)) {
+                    System.out.println("Marked entry " + id + " reviewed.");
+                }
+                return true;
+            }
+        }
+        System.out.println("No entry with that ID.");
         return true;
     }
 

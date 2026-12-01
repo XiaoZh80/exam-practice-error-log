@@ -179,3 +179,7 @@ Seven isolated checks passed on Linux with JDK 17.0.21.1. See [m3.json](results/
 ## M4 — Persistence
 
 31 isolated checks passed on Linux / JDK 17.0.21.1. See [m4.json](results/m4.json). Includes restart and ID continuation, exact TSV format, missing/empty files, malformed-file preservation, LF/CRLF, Unicode, trim-on-load without rewriting, int ID limits, and an interactive failed Add with unchanged memory/ID followed by successful retry. The storage harness also checks failed replacement and temporary-file cleanup. Atomic-move fallback on an unsupported filesystem remains untested.
+
+## M5 — Review
+
+35 checks passed on Linux / JDK 17.0.21.1; [m5.json](results/m5.json) contains transcripts. Review persists only the selected status. Repeated, unknown and invalid IDs preserve bytes and modification time. Interactive failed Review leaves memory unchanged, then succeeds after the destination is restored.

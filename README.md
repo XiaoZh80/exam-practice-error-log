@@ -2,7 +2,7 @@
 
 A small Java terminal app for logging missed practice questions and identifying topics that need more review.
 
-> **Status: early development — M4 implemented and basic checks passed.** The app currently supports a terminal menu and adding mistakes with unique IDs and input validation. Add and List are available, and entries now persist in errors.tsv. Review tracking, summaries and filtering are planned.
+> **Status: early development — M5 implemented and basic checks passed.** The app currently supports a terminal menu and adding mistakes with unique IDs and input validation. Add and List are available, and entries now persist in errors.tsv. Mark reviewed is available; summaries and filtering are planned.
 
 This is a personal project by Xiao Zhou. The planned App v1.0 behavior is specified in PRD v1.2.
 
@@ -224,7 +224,7 @@ Full acceptance scenarios and additional edge cases remain untested. See [manual
 
 - [x] M4: TSV loading and saving with validation
 
-- [ ] M5: Mark a mistake reviewed by ID
+- [x] M5: Mark a mistake reviewed by ID
 
 - [ ] M6: Rank unreviewed topics by course
 

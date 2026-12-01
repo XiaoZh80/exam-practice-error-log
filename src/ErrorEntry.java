@@ -37,6 +37,10 @@ public class ErrorEntry {
         return reviewed;
     }
 
+    public ErrorEntry withReviewed() {
+        return new ErrorEntry(id, course, topic, note, true);
+    }
+
     public static String validateText(String text) {
         if (text == null) {
             throw new IllegalArgumentException("This field cannot be blank.");
