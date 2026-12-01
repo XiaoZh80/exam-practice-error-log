@@ -1,13 +1,24 @@
+import java.io.IOException;
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Scanner;
 
 public class Main {
-    private static final ArrayList<ErrorEntry> entries = new ArrayList<>();
+    private static final Path SAVE_PATH = Path.of("errors.tsv");
+    private static ArrayList<ErrorEntry> entries = new ArrayList<>();
     private static long nextId = 1;
 
     public static void main(String[] args) {
         System.out.println("Exam Practice Error Log");
-        System.out.println("Entries are kept in memory only for now.");
+        try {
+            entries = new ArrayList<>(ErrorStorage.loadEntries(SAVE_PATH));
+            for (ErrorEntry entry : entries) {
+                nextId = Math.max(nextId, (long) entry.getId() + 1);
+            }
+        } catch (IOException error) {
+            System.out.println("Could not load log: " + error.getMessage());
+            return;
+        }
 
         try (Scanner scanner = new Scanner(System.in)) {
             boolean running = true;
@@ -59,11 +70,26 @@ public class Main {
         }
 
         ErrorEntry entry = new ErrorEntry((int) nextId, course, topic, note, false);
-        entries.add(entry);
+        ArrayList<ErrorEntry> proposed = new ArrayList<>(entries);
+        proposed.add(entry);
+        if (!saveChange(proposed)) {
+            return true;
+        }
         nextId++;
 
-        System.out.println("Mistake added. ID: " + entry.getId());
+        System.out.println("Saved entry " + entry.getId() + ".");
         return true;
+    }
+
+    private static boolean saveChange(ArrayList<ErrorEntry> proposed) {
+        try {
+            ErrorStorage.saveEntries(SAVE_PATH, proposed);
+            entries = proposed;
+            return true;
+        } catch (IOException error) {
+            System.out.println("Could not save change: " + error.getMessage());
+            return false;
+        }
     }
 
     private static void listMistakes() {
@@ -99,19 +125,11 @@ public class Main {
 
             String input = scanner.nextLine();
 
-            if (input.contains("\t")) {
-                System.out.println("Tabs are not allowed.");
-                continue;
+            try {
+                return ErrorEntry.validateText(input);
+            } catch (IllegalArgumentException error) {
+                System.out.println(error.getMessage());
             }
-
-            input = input.trim();
-
-            if (input.isEmpty()) {
-                System.out.println("This field cannot be blank.");
-                continue;
-            }
-
-            return input;
         }
     }
 }

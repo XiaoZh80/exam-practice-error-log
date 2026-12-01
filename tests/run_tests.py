@@ -4,9 +4,11 @@ import json
 import os
 from pathlib import Path
 import platform
+import queue
 import re
 import subprocess
 import tempfile
+import threading
 import time
 from datetime import datetime, timezone
 
@@ -92,6 +94,83 @@ def read_only(folder, commands):
     return output
 
 
+def failed_change(folder, action):
+    if action == "review":
+        seed(folder)
+    process = subprocess.Popen(["java", "-cp", str(ROOT / "out"), "Main"], cwd=folder,
+                               stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                               text=True, encoding="utf-8", bufsize=1)
+    characters = queue.Queue()
+    transcript = []
+    sent = []
+
+    def read_output():
+        while True:
+            character = process.stdout.read(1)
+            characters.put(character)
+            if not character:
+                break
+
+    threading.Thread(target=read_output, daemon=True).start()
+
+    def until(marker):
+        collected = ""
+        while not collected.endswith(marker):
+            character = characters.get(timeout=10)
+            require(bool(character), "Interactive process ended before " + marker)
+            collected += character
+            transcript.append(character)
+        return collected
+
+    def send(commands):
+        text = "\n".join(commands) + "\n"
+        sent.append(text)
+        process.stdin.write(text)
+        process.stdin.flush()
+
+    try:
+        until("Choose an option: ")
+        path = folder / "errors.tsv"
+        previous = path.read_bytes() if path.exists() else None
+        if path.exists():
+            path.unlink()
+        path.mkdir()
+        (path / "keep.txt").write_text("keep", encoding="utf-8")
+        send(["3", "1"] if action == "review" else adds([FIXTURE[0]]))
+        failed = until("Choose an option: ")
+        require("Could not save change" in failed, "Failed save not reported")
+        require("Saved entry" not in failed and "Marked entry" not in failed, "False success message")
+        send(["2"])
+        listed = until("Choose an option: ")
+        if action == "review":
+            require("Practice 1 Q4 | Status: Unreviewed" in listed, "Failed Review mutated memory")
+        else:
+            require("No mistakes logged yet." in listed, "Failed Add mutated memory")
+        require((path / "keep.txt").read_text() == "keep", "Failed save damaged existing destination")
+        (path / "keep.txt").unlink()
+        path.rmdir()
+        if previous is not None:
+            path.write_bytes(previous)
+        send(["3", "1"] if action == "review" else adds([FIXTURE[0]]))
+        retried = until("Choose an option: ")
+        expected = "Marked entry 1 reviewed." if action == "review" else "Saved entry 1."
+        require(expected in retried, "Retry did not use unchanged state and ID")
+        send([exit_choice])
+        until("Goodbye.\n")
+        process.wait(timeout=10)
+        require(not list(folder.glob("errors-*.tmp")), "Save left a temporary file")
+    finally:
+        if process.poll() is None:
+            process.kill()
+            process.wait(timeout=10)
+        process.stdin.close()
+        error = process.stderr.read()
+        sessions.append({"input": "".join(sent), "stdout": "".join(transcript), "stderr": error,
+                         "returncode": process.returncode, "fault": "Destination replaced with nonempty directory after startup"})
+        process.stdout.close()
+        process.stderr.close()
+
+
 def empty(folder):
     output = run_app(folder, ["2", exit_choice])
     require("No mistakes logged yet." in output, "Missing empty-list message")
@@ -137,6 +216,7 @@ for count in range(4):
     check(f"EOF before completing Add ({count} lines supplied)", lambda folder, n=count: incomplete(folder, n))
 
 if storage:
+    check("Failed Add keeps memory and next ID unchanged; retry succeeds", lambda folder: failed_change(folder, "add"))
     def restart(folder):
         run_app(folder, adds(FIXTURE) + [exit_choice])
         path = folder / "errors.tsv"
@@ -214,6 +294,7 @@ if storage:
     check("Unreadable log path stops startup", unreadable)
 
 if review:
+    check("Failed Review keeps memory unchanged; retry succeeds", lambda folder: failed_change(folder, "review"))
     def reviews(folder):
         seed(folder)
         output = run_app(folder, ["3", "1", "2", exit_choice])

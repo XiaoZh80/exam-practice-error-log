@@ -2,7 +2,7 @@
 
 A small Java terminal app for logging missed practice questions and identifying topics that need more review.
 
-> **Status: early development — M3 implemented and basic checks passed.** The app currently supports a terminal menu and adding mistakes with unique IDs and input validation. Entries are stored in memory and are lost when the app exits. Listing is available; file storage, review tracking, summaries and filtering are planned.
+> **Status: early development — M4 implemented and basic checks passed.** The app currently supports a terminal menu and adding mistakes with unique IDs and input validation. Add and List are available, and entries now persist in errors.tsv. Review tracking, summaries and filtering are planned.
 
 This is a personal project by Xiao Zhou. The planned App v1.0 behavior is specified in PRD v1.2.
 
@@ -28,7 +28,7 @@ Exam Practice Error Log aims to keep those mistakes in one local file and rank t
 
 Blank fields and tabs are rejected. Invalid menu choices display an error and return to the menu.
 
-**Current limitation:** entries exist only during the current session. Exiting the app discards them.
+Every successful Add is saved before confirmation. Invalid existing logs stop startup without being overwritten.
 
 ### Planned App v1.0 Workflow
 
@@ -120,7 +120,7 @@ Run these commands from the repository root:
 
 ```bash
 
-javac --release 17 -d out src/Main.java src/ErrorEntry.java
+javac --release 17 -encoding UTF-8 -d out src/Main.java src/ErrorEntry.java src/ErrorStorage.java
 
 java -cp out Main
 
@@ -164,7 +164,7 @@ Goodbye.
 
 ```
 
-Entries are lost on exit until file storage is implemented in M4.
+Entries survive exit and restart in the same working directory.
 
 ## Repository Layout
 
@@ -182,7 +182,7 @@ Entries are lost on exit until file storage is implemented in M4.
 
 - `docs/feature-prioritization-matrix.md` — reviewed feature priorities
 
-`src/ErrorStorage.java` is planned for M4 and does not exist yet.
+`src/ErrorStorage.java` loads and validates TSV data, then saves changes using a temporary file and replacement.
 
 Git ignores `out/`, `*.class`, `errors.tsv` and `errors-*.tmp`, along with common editor and operating-system files.
 
@@ -222,7 +222,7 @@ Full acceptance scenarios and additional edge cases remain untested. See [manual
 
 - [x] M3: List entries with IDs and review status
 
-- [ ] M4: TSV loading and saving with validation
+- [x] M4: TSV loading and saving with validation
 
 - [ ] M5: Mark a mistake reviewed by ID
 

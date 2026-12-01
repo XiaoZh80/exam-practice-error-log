@@ -175,3 +175,7 @@ Result: PASS.
 ## M3 — Automated Add/List checks
 
 Seven isolated checks passed on Linux with JDK 17.0.21.1. See [m3.json](results/m3.json) for inputs and actual output. List now uses one logical line per entry, matching the specified format. The full four-entry Add/List fixture, empty list, field validation, Unicode, and incomplete input were checked. Later-feature scenarios remained pending at this milestone.
+
+## M4 — Persistence
+
+31 isolated checks passed on Linux / JDK 17.0.21.1. See [m4.json](results/m4.json). Includes restart and ID continuation, exact TSV format, missing/empty files, malformed-file preservation, LF/CRLF, Unicode, trim-on-load without rewriting, int ID limits, and an interactive failed Add with unchanged memory/ID followed by successful retry. The storage harness also checks failed replacement and temporary-file cleanup. Atomic-move fallback on an unsupported filesystem remains untested.

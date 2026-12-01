@@ -7,10 +7,13 @@ public class ErrorEntry {
 
     public ErrorEntry(int id, String course, String topic,
                       String note, boolean reviewed) {
+        if (id <= 0) {
+            throw new IllegalArgumentException("Invalid ID.");
+        }
         this.id = id;
-        this.course = course;
-        this.topic = topic;
-        this.note = note;
+        this.course = validateText(course);
+        this.topic = validateText(topic);
+        this.note = validateText(note);
         this.reviewed = reviewed;
     }
 
@@ -32,5 +35,37 @@ public class ErrorEntry {
 
     public boolean isReviewed() {
         return reviewed;
+    }
+
+    public static String validateText(String text) {
+        if (text == null) {
+            throw new IllegalArgumentException("This field cannot be blank.");
+        }
+        if (text.contains("\t")) {
+            throw new IllegalArgumentException("Tabs are not allowed.");
+        }
+        if (text.contains("\n") || text.contains("\r")) {
+            throw new IllegalArgumentException("Line breaks are not allowed.");
+        }
+        String trimmed = text.trim();
+        if (trimmed.isEmpty()) {
+            throw new IllegalArgumentException("This field cannot be blank.");
+        }
+        return trimmed;
+    }
+
+    public static int parseId(String text) {
+        if (text == null || !text.matches("[0-9]+")) {
+            throw new IllegalArgumentException("Invalid ID.");
+        }
+        try {
+            int id = Integer.parseInt(text);
+            if (id <= 0) {
+                throw new IllegalArgumentException("Invalid ID.");
+            }
+            return id;
+        } catch (NumberFormatException error) {
+            throw new IllegalArgumentException("Invalid ID.");
+        }
     }
 }
