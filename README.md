@@ -2,7 +2,7 @@
 
 A small Java terminal app that records missed practice questions and ranks topics by their remaining unreviewed mistakes.
 
-> **Status: MVP implemented and tested.** Add, List, Review, Summary and local persistence work. Filtering is the next planned enhancement. The owner-created diagram and recorded demo are pending.
+> **Status: software implemented; release assets pending.** Add, List, Review, Summary, Filter and persistence work. The feature branch passed 56 automated checks, including the original MVP. The owner-created diagram, recorded demo, final Windows run and publication remain pending.
 
 A personal project by Xiao Zhou.
 
@@ -12,16 +12,17 @@ Practice mistakes get scattered across worksheets, notes and browser tabs. Befor
 
 ## How It Works
 
-The app loads `errors.tsv` before showing the menu. Add a course, topic and note, list the entries, revisit the original question outside the app, then mark its ID reviewed. Summary ranks unreviewed topics within one course. Successful Add and Review actions are saved before confirmation, so they survive a restart.
+The app loads `errors.tsv` before showing the menu. Add a course, topic and note, list the entries, revisit the original question outside the app, then mark its ID reviewed. Summary ranks unreviewed topics within one course. Filter shows full entries matching optional course/topic criteria and a required review status. Successful Add and Review actions are saved before confirmation, so they survive a restart.
 
-Current menu:
+Release menu:
 
 ```text
 1. Add a mistake
 2. List mistakes
 3. Mark a mistake reviewed
 4. Show topic summary
-5. Exit
+5. Filter mistakes
+6. Exit
 ```
 
 **System diagram: pending.** Xiao Zhou will draw it in a diagramming tool, export `docs/system-diagram.png`, and keep the editable source in `docs/`. Once available, embed the exported image here. The diagram should match the released implementation.
@@ -84,7 +85,11 @@ Summary for `calculus i` shows:
 chain rule: 1 unreviewed
 ```
 
-Review ID `1`, then exit and restart. List retains that entry with `Status: Reviewed`.
+Review ID `1`, then choose **6** to exit and restart. List retains that entry with `Status: Reviewed`.
+
+Choose **5** to filter. Blank course and topic mean any; enter `any`, `reviewed` or `unreviewed` for status. Matching ignores case and surrounding spaces, uses exact labels rather than substrings, and applies all criteria together. Blank status is invalid and prompts again. For example, course `calculus i`, topic `CHAIN RULE`, status `reviewed` returns entry 1 after that review.
+
+On Windows, you can also double-click `run.bat` from the extracted project folder to compile and launch. The batch launcher still needs a JDK on PATH; its native Windows execution is pending verification.
 
 ## Data and Behavior
 
@@ -110,17 +115,19 @@ The TSV header is `id`, `course`, `topic`, `note`, `reviewed`, separated by actu
 - [Feature-prioritization matrix](docs/feature-prioritization-matrix.md)
 - [Test evidence](tests/manual-tests.md)
 - [Planning assets](docs/README.md)
+- [Development notes](docs/development-notes.md)
+- [Owner release checklist and walkthrough plan](docs/owner-release-checklist.md)
 
 Git ignores generated class files, `out/`, personal `errors.tsv` files and `errors-*.tmp` files.
 
 ## Testing
 
-Linux / JDK 17 automated evidence covers normal actions, persistence, invalid input, malformed logs and failed saves. Historical Windows / PowerShell 5.1 / JDK 26.0.1 checks cover early Add/List versions; the completed MVP has not yet been retested on Windows.
+Linux / JDK 17 automated evidence covers normal actions, persistence, invalid input, malformed logs, failed saves and filtering. Historical Windows / PowerShell 5.1 / JDK 26.0.1 checks cover early Add/List versions; the completed app has not yet been retested on Windows.
 
 With Python 3.9+ available for the optional development harness:
 
 ```bash
-python tests/run_tests.py --stage mvp
+python tests/run_tests.py
 ```
 
 The harness recompiles the Java sources and uses disposable directories, leaving your personal log untouched. The app itself needs only Java. Full transcripts and source hashes are in `tests/results/`. An unsupported-filesystem atomic-move fallback and power-loss recovery have not been tested.
@@ -134,8 +141,8 @@ The harness recompiles the Java sources and uses disposable directories, leaving
 - [x] M5: Persistent one-way Review by ID
 - [x] M6: Ranked topic Summary by course
 - [x] M7: MVP regression checks and runnable documentation
-- [ ] F1: Filter by course, topic and status on `feature/filter-mistakes`
-- [ ] Verify the enhancement and MVP before merging
+- [x] F1: Filter by course, topic and status on `feature/filter-mistakes`
+- [x] Verify the enhancement and MVP before merging
 - [ ] Owner-created system diagram and editable source
 - [ ] Recorded demo and final Windows verification
 - [ ] Publish and verify the complete release from GitHub

@@ -346,6 +346,53 @@ if summary:
     check("Blank required Summary course and EOF", summary_eof)
 
 if filtering:
+    def final_menu(folder):
+        output = run_app(folder, ["0", "6"])
+        require("5. Filter mistakes" in output and "6. Exit" in output, "Wrong release menu")
+        require(output.count("Invalid choice.") == 1, "Zero should be invalid in release menu")
+    check("Final six-choice menu rejects zero", final_menu)
+    def empty_views(folder):
+        output = run_app(folder, ["4", "Course", "5", "", "", "any", "6"])
+        require("No unreviewed mistakes for this course." in output, "Empty Summary message")
+        require("No matching mistakes." in output, "Empty Filter message")
+        require(not (folder / "errors.tsv").exists(), "Read-only empty views created storage")
+    check("Empty Summary and Filter do not create storage", empty_views)
+    def complete_journey(folder):
+        output = run_app(folder, adds(FIXTURE) + ["4", "calculus i", "3", " 1 ", "4", "calculus i", "6"])
+        require("chain rule: 2 unreviewed" in output and "chain rule: 1 unreviewed" in output,
+                "End-to-end summary/review failed")
+        output = run_app(folder, adds([("Calculus I", "Limits", "Practice 4 Q1")])
+                         + ["5", "", "", "any", "3", "1", "3", "999", "6"])
+        require(ids(output) == [1, 2, 3, 4, 5], "End-to-end restart/Filter failed")
+        require("Practice 1 Q4 | Status: Reviewed" in output, "Review did not survive restart")
+        require("Saved entry 5." in output and "Entry 1 is already reviewed." in output
+                and "No entry with that ID." in output, "End-to-end identity/repeated Review failed")
+    check("Integrated AC01–AC04 journey across restart", complete_journey)
+    def long_note(folder):
+        note = "practice reference " + "x" * 10000
+        run_app(folder, adds([("Course", "Topic", note)]) + ["6"])
+        output = read_only(folder, ["2", "6"])
+        require(note in output, "Long note was truncated")
+    check("Long notes survive storage and display without truncation", long_note)
+    def incomplete_saved(folder):
+        seed(folder)
+        read_only(folder, "1\nCourse\nTopic\n")
+        require(ids(run_app(folder, ["2", "6"])) == [1, 2, 3, 4], "Incomplete Add damaged saved data")
+    check("EOF during Add preserves existing saved entries", incomplete_saved)
+    def optional_tabs(folder):
+        seed(folder)
+        output = read_only(folder, ["5", "\t", "", "\t", "", "any", "6"])
+        require(output.count("Tabs are not allowed.") == 2, "Optional fields accepted raw tabs")
+        require(ids(output) == [1, 2, 3, 4], "Optional re-prompts changed criteria")
+    check("Optional Filter fields reject raw tabs before trimming", optional_tabs)
+    def review_limit(folder):
+        path = folder / "errors.tsv"
+        path.write_text(HEADER + "2147483647\tc\tt\tn\tfalse\n", encoding="utf-8")
+        output = run_app(folder, ["3", "2147483647", "1", "2", "6"])
+        require("Marked entry 2147483647 reviewed." in output and "ID limit reached" in output,
+                "Review not available at ID limit")
+        require("Status: Reviewed" in output, "Limit entry review not retained")
+    check("Review remains usable at the integer ID limit", review_limit)
     filter_rows = FIXTURE + [("Calculus I", "Limits", "Practice 4 Q1")]
     cases = [
         ("", "", "any", [1, 2, 3, 4, 5]),
