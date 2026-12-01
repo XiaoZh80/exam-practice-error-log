@@ -32,7 +32,8 @@ public class Main {
                 System.out.println("2. List mistakes");
                 System.out.println("3. Mark a mistake reviewed");
                 System.out.println("4. Show topic summary");
-                System.out.println("5. Exit");
+                System.out.println("5. Filter mistakes");
+                System.out.println("6. Exit");
                 System.out.print("Choose an option: ");
 
                 if (!scanner.hasNextLine()) {
@@ -46,7 +47,8 @@ public class Main {
                     case "2" -> listMistakes();
                     case "3" -> running = markReviewed(scanner);
                     case "4" -> running = showSummary(scanner);
-                    case "5" -> running = false;
+                    case "5" -> running = filterMistakes(scanner);
+                    case "6" -> running = false;
                     default -> System.out.println("Invalid choice.");
                 }
             }
@@ -148,6 +150,52 @@ public class Main {
         return true;
     }
 
+    private static boolean filterMistakes(Scanner scanner) {
+        String course = readText(scanner, "Course (blank for any): ", false);
+        if (course == null) {
+            return false;
+        }
+        String topic = readText(scanner, "Topic (blank for any): ", false);
+        if (topic == null) {
+            return false;
+        }
+        String status;
+        while (true) {
+            System.out.print("Status (any/reviewed/unreviewed): ");
+            if (!scanner.hasNextLine()) {
+                return false;
+            }
+            status = normalize(scanner.nextLine());
+            if (status.equals("any") || status.equals("reviewed") || status.equals("unreviewed")) {
+                break;
+            }
+            System.out.println("Use any, reviewed, or unreviewed.");
+        }
+
+        String courseKey = normalize(course);
+        String topicKey = normalize(topic);
+        ArrayList<ErrorEntry> matches = new ArrayList<>();
+        for (ErrorEntry entry : entries) {
+            boolean courseMatches = courseKey.isEmpty() || normalize(entry.getCourse()).equals(courseKey);
+            boolean topicMatches = topicKey.isEmpty() || normalize(entry.getTopic()).equals(topicKey);
+            boolean statusMatches = status.equals("any")
+                    || (status.equals("reviewed") && entry.isReviewed())
+                    || (status.equals("unreviewed") && !entry.isReviewed());
+            if (courseMatches && topicMatches && statusMatches) {
+                matches.add(entry);
+            }
+        }
+        matches.sort((first, second) -> Integer.compare(first.getId(), second.getId()));
+        if (matches.isEmpty()) {
+            System.out.println("No matching mistakes.");
+        } else {
+            for (ErrorEntry entry : matches) {
+                printEntry(entry);
+            }
+        }
+        return true;
+    }
+
     private static String normalize(String text) {
         return text.trim().toLowerCase(Locale.ROOT);
     }
@@ -187,6 +235,10 @@ public class Main {
     }
 
     private static String readRequiredText(Scanner scanner, String prompt) {
+        return readText(scanner, prompt, true);
+    }
+
+    private static String readText(Scanner scanner, String prompt, boolean required) {
         while (true) {
             System.out.print(prompt);
 
@@ -197,7 +249,7 @@ public class Main {
             String input = scanner.nextLine();
 
             try {
-                return ErrorEntry.validateText(input);
+                return ErrorEntry.validateText(input, required);
             } catch (IllegalArgumentException error) {
                 System.out.println(error.getMessage());
             }

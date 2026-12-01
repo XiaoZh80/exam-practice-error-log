@@ -42,6 +42,10 @@ public class ErrorEntry {
     }
 
     public static String validateText(String text) {
+        return validateText(text, true);
+    }
+
+    public static String validateText(String text, boolean required) {
         if (text == null) {
             throw new IllegalArgumentException("This field cannot be blank.");
         }
@@ -52,7 +56,7 @@ public class ErrorEntry {
             throw new IllegalArgumentException("Line breaks are not allowed.");
         }
         String trimmed = text.trim();
-        if (trimmed.isEmpty()) {
+        if (required && trimmed.isEmpty()) {
             throw new IllegalArgumentException("This field cannot be blank.");
         }
         return trimmed;

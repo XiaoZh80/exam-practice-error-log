@@ -191,3 +191,11 @@ Seven isolated checks passed on Linux with JDK 17.0.21.1. See [m3.json](results/
 ## M7 — MVP regression
 
 The full MVP harness completed 38 checks with zero failures on Linux / JDK 17.0.21.1 (see m6.json). Startup, Add, List, Review, Summary, restart, validation and save-failure recovery were exercised. Filtering was not yet implemented at this point. The next check clones this committed MVP into a separate directory and follows the documented compile/run path.
+
+## F1 — Filter and MVP regression on the feature branch
+
+56 checks passed with zero failures on Linux / JDK 17.0.21.1 before merging. [feature-branch.json](results/feature-branch.json) records inputs, outputs, failure injection and Java source hashes. The [fresh MVP clone report](results/mvp-fresh-clone.json) separately records 38 passing checks before filtering began.
+
+The Filter cases returned IDs [1,2,3,4,5], [2,3,5], [1,2], [1], and [] as specified. Exact matching excluded the substring rule. Combined criteria, status re-prompts, optional fields, case/space normalization and EOF were exercised. Read-only actions preserved file bytes and modification time. The complete Add/Review/Summary/restart journey passed on the same branch.
+
+The complete final version remains untested on native Windows. The early manual Windows results above remain historical evidence, not a claim that later code was run there.
