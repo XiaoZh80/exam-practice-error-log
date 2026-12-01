@@ -1,36 +1,36 @@
 # Exam Practice Error Log
 
-A small Java terminal app that records missed practice questions and ranks topics by their remaining unreviewed mistakes.
-
-A project by Xiao Zhou.
+A Java terminal app that records missed practice questions and ranks topics by their remaining unreviewed mistakes.
 
 ## The Problem
 
-Practice mistakes get scattered across worksheets, notes, and browser tabs. Before an exam, it can be hard to remember what went wrong or which topics need another look.
+Practice mistakes often get scattered across worksheets, notes, and browser tabs. Before an exam, it can be difficult to remember which questions went wrong and which topics still need attention.
 
-Exam Practice Error Log keeps those mistakes in one local file. It counts unreviewed entries by topic, giving the next study session a clear starting point.
+Exam Practice Error Log keeps those mistakes in one local file. Its topic summary provides a starting point for the next study session by showing which topics have the most unreviewed entries.
 
 ## How It Works
 
 The app loads saved entries from `errors.tsv` before displaying the menu.
 
-1. **Add a mistake:** enter a course, topic, and short note.
-2. **List mistakes:** view entries with their IDs and review statuses.
+Available actions:
+
+1. **Add a mistake:** enter a course, topic, and note.
+2. **List mistakes:** display entries with their IDs and review statuses.
 3. **Mark reviewed:** mark an entry reviewed after revisiting the original question.
-4. **Show topic summary:** rank a course’s topics by their unreviewed entry counts.
+4. **Show topic summary:** rank unreviewed topics within a course.
 5. **Filter mistakes:** find entries by course, topic, and review status.
 6. **Exit:** close the app.
 
-Successful Add and Review actions are saved automatically, so entries and review statuses remain after restarting.
+Successful Add and Review actions are saved automatically. Entries and review statuses remain available after restarting.
 
 ![System diagram](system-diagram.png)
 
 ### Main Components
 
-- **Main.java:** handles the menu, input, actions, and active list of entries.
-- **ErrorEntry.java:** represents one mistake and provides field and ID validation.
-- **ErrorStorage.java:** validates, loads, and saves the TSV file.
-- **errors.tsv:** stores entries locally.
+- **Main.java:** menu, input, actions, and entries in memory.
+- **ErrorEntry.java:** one mistake, its fields, and shared validation.
+- **ErrorStorage.java:** loading, validating, and saving the TSV file.
+- **errors.tsv:** local saved data.
 
 ## Tech Stack
 
@@ -42,7 +42,7 @@ Successful Add and Review actions are saved automatically, so entries and review
 - Local UTF-8 tab-separated storage
 - Git and GitHub
 
-No Maven, Gradle, database, account, API key, or internet connection is required to run the app.
+No Maven, Gradle, database, account, or internet connection is needed to run the app.
 
 ## Setup and Usage
 
@@ -53,7 +53,9 @@ Install:
 - Git
 - JDK 17 or a newer JDK that supports `--release 17`
 
-Make sure Git, Java, and the Java compiler are available:
+Both `java` and `javac` must be available on PATH.
+
+Check the installations:
 
 ```bash
 git --version
@@ -77,13 +79,13 @@ javac --release 17 -encoding UTF-8 -d out src/Main.java src/ErrorEntry.java src/
 java -cp out Main
 ```
 
-On Windows, you can alternatively compile and launch with:
+On Windows, the included launcher can compile and start the app:
 
 ```powershell
 .\run.bat
 ```
 
-The menu is:
+The menu displays:
 
 ```text
 1. Add a mistake
@@ -94,15 +96,15 @@ The menu is:
 6. Exit
 ```
 
-Compiled files are placed in `out/`.
+Compiled files are stored in `out/`.
 
-When launching Java directly, run it from the repository root because `errors.tsv` is read and written relative to the current working directory. The Windows launcher changes to the project folder automatically.
+When launching Java directly, run it from the repository root so it uses the expected `errors.tsv` file. The Windows launcher changes to the project folder automatically.
 
-A missing log starts empty. The file is created when the first entry is successfully saved.
+A missing data file is created on the first successful save.
 
 ### Example Input and Output
 
-Starting with an empty log, choose **1** and enter:
+With an empty log, choose **1** and enter:
 
 ```text
 Course: Calculus I
@@ -129,17 +131,17 @@ Choose **3** and enter ID `1`:
 Marked entry 1 reviewed.
 ```
 
-Choose **2** again:
+Listing the entries again shows:
 
 ```text
 ID: 1 | Course: Calculus I | Topic: Chain Rule | Note: Practice 2 Q7 | Status: Reviewed
 ```
 
-Choose **6** to exit. After restarting, the entry still appears as reviewed.
+Choose **6** to exit. Restarting and listing entries retains the reviewed status.
 
 ### Filtering
 
-Choose **5** and answer the prompts:
+Choose **5** and enter:
 
 ```text
 Course (blank for any): Calculus I
@@ -147,64 +149,82 @@ Topic (blank for any): Chain Rule
 Status (any/reviewed/unreviewed): reviewed
 ```
 
-This returns reviewed Chain Rule entries from Calculus I.
+This displays reviewed Chain Rule entries from Calculus I.
+
+Filtering rules:
 
 - Blank course or topic includes any value.
 - Status must be `any`, `reviewed`, or `unreviewed`.
-- Matching ignores case and surrounding spaces.
-- Course and topic use exact matches rather than partial matches.
+- Matching ignores capitalization and surrounding spaces.
+- Course and topic require exact matches rather than partial matches.
 - All selected conditions must match.
-- Filtering does not change the log.
+- Filtering does not change the saved file.
 
 ## Data and Behavior
 
+### Entries and Review
+
 Each entry contains an ID, course, topic, note, and reviewed flag.
 
-- IDs are stable positive integers. New IDs use the largest existing ID plus one.
+- IDs are stable positive integers.
+- New IDs use the largest existing ID plus one.
 - Course, topic, and note are required.
 - Surrounding spaces are trimmed.
 - Tabs and line breaks are not allowed inside stored fields.
-- Review is one-way. This version has no deletion or undo-review.
-- Reviewed means revisited, not mastered.
 - Repeated mistakes count as separate entries.
-- Summary counts unreviewed entries, not error rates or exam scores.
-- Topics are ranked by count, highest first, with alphabetical ordering for ties.
-- Missing, empty, and header-only files start an empty log.
-- Invalid saved files stop startup with an explanation instead of being silently repaired or overwritten.
-- Loading and read-only actions do not rewrite the saved file.
-- Add and Review save a proposed list before replacing the active list in memory.
-- Saving writes a temporary file before replacing the destination.
-- An atomic replacement is attempted first. A non-atomic replacement is used when atomic moves are unsupported.
-- End of input exits without completing a partially entered action.
-- Run one instance at a time because simultaneous writers could overwrite each other’s changes.
+- Review is one-way, with no deletion or undo-review.
+- Reviewed means revisited, not mastered.
 
-The TSV header contains these columns, separated by actual tabs:
+### Topic Summary
+
+Summary counts only unreviewed entries within the selected course.
+
+Course and topic comparisons ignore capitalization and surrounding spaces. Topics are ranked by count from highest to lowest, with alphabetical ordering for ties.
+
+These counts represent logged mistakes, not error rates or exam scores.
+
+### Storage
+
+Entries are saved in `errors.tsv` using UTF-8 encoding.
+
+The file has five tab-separated columns:
 
 ```text
 id    course    topic    note    reviewed
 ```
 
-Review flags are stored as lowercase `true` or `false`.
+The actual separators are tabs. Review flags are lowercase `true` or `false`.
 
-Git ignores compiled files, `out/`, personal `errors.tsv` files, and temporary `errors-*.tmp` files.
+Missing, empty, and header-only files start an empty log. Invalid headers, malformed rows, duplicate IDs, and invalid values stop startup with an explanation.
 
-## Source and Planning
+Loading and viewing entries do not rewrite the file. Surrounding spaces in loaded text are trimmed in memory and written on the next successful change.
+
+Saving validates a proposed list and writes a temporary file before replacing the destination. The active list in memory changes only after saving succeeds. A failed Add does not consume an ID.
+
+Atomic replacement is attempted first. If atomic moves are unsupported, a regular replacement is attempted.
+
+Run one instance at a time because simultaneous writers could overwrite each other's changes.
+
+## Source Files
 
 - [Main.java](src/Main.java)
 - [ErrorEntry.java](src/ErrorEntry.java)
 - [ErrorStorage.java](src/ErrorStorage.java)
+
+Generated class files, `out/`, personal `errors.tsv` files, and temporary save files are ignored by Git.
+
+## Planning and Test Documentation
+
 - [Feature-prioritization matrix](docs/feature-prioritization-matrix.md)
 - [Manual test notes](tests/manual-tests.md)
-- [Development notes](docs/development-notes.md)
 - [Planning assets](docs/README.md)
-
-The development notes describe implementation changes, AI assistance, and the limits of the test evidence.
+- [Development notes](docs/development-notes.md)
 
 ## Testing
 
 The automated suite passed 56 checks on the filtering branch, merged main, and a fresh local clone using Linux and JDK 17.
 
-Checks cover:
+Coverage includes:
 
 - Adding and listing entries
 - Reviewing entries
@@ -217,9 +237,9 @@ Checks cover:
 - Failed saves
 - Read-only actions preserving the saved file
 
-The completed app was also manually checked on Windows PowerShell 5.1 with JDK 26.0.1. Checks confirmed that the launcher worked, entries survived restarting, review statuses persisted, summaries counted unreviewed entries, and filtering returned the expected entry.
+Manual checks on Windows PowerShell 5.1 with JDK 26.0.1 confirmed launching, adding, listing, reviewing, summaries, filtering, and persistence after restarting.
 
-### Run the Automated Checks
+### Run the Automated Tests
 
 With Python 3.9 or newer installed:
 
@@ -227,18 +247,49 @@ With Python 3.9 or newer installed:
 python tests/run_tests.py
 ```
 
-Python is only required for this optional test harness. Running the app requires Java.
+Python is required only for the optional test harness. The app itself requires Java.
 
-The harness recompiles the source and uses disposable directories, leaving personal logs untouched. Automated results are stored in `tests/results/`.
+Tests compile the Java sources and use disposable directories without changing the personal log. Detailed automated results are available in `tests/results/`.
 
-A fresh local clone was tested with Git and the JDK already installed. The final fresh-clone setup check from GitHub remains pending.
-
-The unsupported-filesystem atomic-move fallback and power-loss recovery have not been tested.
+The final fresh-clone check from GitHub remains pending. The unsupported-filesystem atomic-move fallback and recovery from power loss have not been tested.
 
 ## Roadmap
 
 ### MVP
 
-- [x] M1: Set up the public repository, README, priorities, and ignore rules
-- [x] M2: Build the terminal menu and in-memory Add
-- [x] M3: List entries with IDs
+- [x] Set up the repository, README, feature priorities, and ignore rules
+- [x] Build the terminal menu and in-memory Add
+- [x] List entries with IDs and review statuses
+- [x] Add validated TSV loading and saving
+- [x] Mark entries reviewed by ID
+- [x] Rank unreviewed topics by course
+- [x] Complete MVP regression checks and setup documentation
+
+### Planned Enhancement
+
+- [x] Implement filtering on `feature/filter-mistakes`
+- [x] Verify filtering and the original MVP before merging
+- [x] Merge filtering into main
+- [x] Repeat automated checks on main and a fresh local clone
+
+### Release Tasks
+
+- [x] Publish the completed code and feature branch
+- [x] Manually check the main workflow on Windows
+- [x] Upload the system diagram image
+- [ ] Include the editable diagram source
+- [ ] Confirm the diagram displays in the README
+- [ ] Record and link the 3–4 minute walkthrough
+- [ ] Verify setup from a fresh GitHub clone
+- [ ] Complete the final documentation review
+
+### Future Improvements
+
+- [ ] Add dates and weekly summaries
+- [ ] Allow editing saved entry text
+
+## Demo
+
+Video walkthrough coming soon.
+
+The walkthrough will demonstrate the main features, persistence, code structure, and development decisions.
