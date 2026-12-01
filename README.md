@@ -4,7 +4,7 @@ A small Java terminal app that records missed practice questions and ranks topic
 
 > **Status: software implemented; release assets pending.** Add, List, Review, Summary, Filter and persistence work. The feature branch, merged main and a fresh local clone each passed 56 automated checks, including the original MVP. The owner-created diagram, recorded demo, final Windows run and publication remain pending.
 
-A personal project by Xiao Zhou.
+A project by Xiao Zhou.
 
 ## The Problem
 
