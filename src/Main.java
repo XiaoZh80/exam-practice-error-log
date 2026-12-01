@@ -1,6 +1,9 @@
 import java.io.IOException;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Locale;
+import java.util.Map;
 import java.util.Scanner;
 
 public class Main {
@@ -28,7 +31,8 @@ public class Main {
                 System.out.println("1. Add a mistake");
                 System.out.println("2. List mistakes");
                 System.out.println("3. Mark a mistake reviewed");
-                System.out.println("0. Exit");
+                System.out.println("4. Show topic summary");
+                System.out.println("5. Exit");
                 System.out.print("Choose an option: ");
 
                 if (!scanner.hasNextLine()) {
@@ -41,7 +45,8 @@ public class Main {
                     case "1" -> running = addMistake(scanner);
                     case "2" -> listMistakes();
                     case "3" -> running = markReviewed(scanner);
-                    case "0" -> running = false;
+                    case "4" -> running = showSummary(scanner);
+                    case "5" -> running = false;
                     default -> System.out.println("Invalid choice.");
                 }
             }
@@ -113,6 +118,38 @@ public class Main {
         }
         System.out.println("No entry with that ID.");
         return true;
+    }
+
+    private static boolean showSummary(Scanner scanner) {
+        String course = readRequiredText(scanner, "Course: ");
+        if (course == null) {
+            return false;
+        }
+        String courseKey = normalize(course);
+        HashMap<String, Integer> counts = new HashMap<>();
+        for (ErrorEntry entry : entries) {
+            if (!entry.isReviewed() && normalize(entry.getCourse()).equals(courseKey)) {
+                String topicKey = normalize(entry.getTopic());
+                counts.put(topicKey, counts.getOrDefault(topicKey, 0) + 1);
+            }
+        }
+        if (counts.isEmpty()) {
+            System.out.println("No unreviewed mistakes for this course.");
+            return true;
+        }
+        ArrayList<Map.Entry<String, Integer>> ranked = new ArrayList<>(counts.entrySet());
+        ranked.sort((first, second) -> {
+            int byCount = Integer.compare(second.getValue(), first.getValue());
+            return byCount != 0 ? byCount : first.getKey().compareTo(second.getKey());
+        });
+        for (Map.Entry<String, Integer> topic : ranked) {
+            System.out.println(topic.getKey() + ": " + topic.getValue() + " unreviewed");
+        }
+        return true;
+    }
+
+    private static String normalize(String text) {
+        return text.trim().toLowerCase(Locale.ROOT);
     }
 
     private static boolean saveChange(ArrayList<ErrorEntry> proposed) {

@@ -2,7 +2,7 @@
 
 A small Java terminal app for logging missed practice questions and identifying topics that need more review.
 
-> **Status: early development — M5 implemented and basic checks passed.** The app currently supports a terminal menu and adding mistakes with unique IDs and input validation. Add and List are available, and entries now persist in errors.tsv. Mark reviewed is available; summaries and filtering are planned.
+> **Status: early development — M6 implemented and basic checks passed.** The app currently supports a terminal menu and adding mistakes with unique IDs and input validation. Add and List are available, and entries now persist in errors.tsv. Mark reviewed and topic summaries are available; filtering is planned.
 
 This is a personal project by Xiao Zhou. The planned App v1.0 behavior is specified in PRD v1.2.
 
@@ -24,7 +24,7 @@ Exam Practice Error Log aims to keep those mistakes in one local file and rank t
 
 4. The app assigns a unique ID and an initial Unreviewed status.
 
-5. Add more entries or choose **0** to exit.
+5. Add more entries or choose **5** to exit.
 
 Blank fields and tabs are rejected. Invalid menu choices display an error and return to the menu.
 
@@ -226,7 +226,7 @@ Full acceptance scenarios and additional edge cases remain untested. See [manual
 
 - [x] M5: Mark a mistake reviewed by ID
 
-- [ ] M6: Rank unreviewed topics by course
+- [x] M6: Rank unreviewed topics by course
 
 - [ ] M7: Full MVP checks and documentation
 

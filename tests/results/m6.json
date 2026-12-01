@@ -1,0 +1,534 @@
+{
+  "stage": "mvp",
+  "timestamp_utc": "2026-12-01T01:21:38.841436+00:00",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "java": "openjdk version \"17.0.21.1\" 2026-11-17\nOpenJDK Runtime Environment Temurin-17.0.21.1+2 (build 17.0.21.1+2)\nOpenJDK 64-Bit Server VM Temurin-17.0.21.1+2 (build 17.0.21.1+2, mixed mode, sharing)",
+  "source_sha256": {
+    "src/ErrorEntry.java": "9f7af291c1b7d7bc327bdd7e018c66f4d307283996cb2fab6d58b72ee0aa9e79",
+    "src/ErrorStorage.java": "6c95af144a04bef47728fbc743929760844984669d85ecf11c02f3a27dc05e94",
+    "src/Main.java": "64384d5a288e717410c69e2d0015382c4e6e93014580a39ccfb608af24a18999"
+  },
+  "elapsed_seconds": 5.369,
+  "passed": 38,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "Empty list and clean exit",
+      "result": "PASS",
+      "sessions": [
+        {
+          "input": "2\n5\n",
+          "stdout": "Exam Practice Error Log\n\n1. Add a mistake\n2. List mistakes\n3. Mark a mistake reviewed\n4. Show topic summary\n5. Exit\nChoose an option: No mistakes logged yet.\n\n1. Add a mistake\n2. List mistakes\n3. Mark a mistake reviewed\n4. Show topic summary\n5. Exit\nChoose an option: Goodbye.\n",
+          "stderr": "",
+          "returncode": 0
+        }
+      ]
+    },
+    {
+      "name": "AC01: four-entry Add/List fixture",
+      "result": "PASS",
+      "sessions": [
+        {
+          "input": "1\nCalculus I\nChain Rule\nPractice 1 Q4\n1\nCalculus I\nchain rule\nPractice 2 Q7\n1\nCalculus I\nImplicit Differentiation\nPractice 3 Q2\n1\nPsychology\nEmotion\nPractice 1 Q6\n2\n5\n",
+          "stdout": "Exam Practice Error Log\n\n1. Add a mistake\n2. List mistakes\n3. Mark a mistake reviewed\n4. Show topic summary\n5. Exit\nChoose an option: Course: Topic: Note: Saved entry 1.\n\n1. Add a mistake\n2. List mistakes\n3. Mark a mistake reviewed\n4. Show topic summary\n5. Exit\nChoose an option: Course: Topic: Note: Saved entry 2.\n\n1. Add a mistake\n2. List mistakes\n3. Mark a mistake reviewed\n4. Show topic summary\n5. Exit\nChoose an option: Course: Topic: Note: Saved entry 3.\n\n1. Add a mistake\n2. List mistakes\n3. Mark a mistake reviewed\n4. Show topic summary\n5. Exit\nChoose an option: Course: Topic: Note: Saved entry 4.\n\n1. Add a mistake\n2. List mistakes\n3. Mark a mistake reviewed\n4. Show topic summary\n5. Exit\nChoose an option: ID: 1 | Course: Calculus I | Topic: Chain Rule | Note: Practice 1 Q4 | Status: Unreviewed\nID: 2 | Course: Calculus I | Topic: chain rule | Note: Practice 2 Q7 | Status: Unreviewed\nID: 3 | Course: Calculus I | Topic: Implicit Differentiation | Note: Practice 3 Q2 | Status: Unreviewed\nID: 4 | Course: Psychology | Topic: Emotion | Note: Practice 1 Q6 | Status: Unreviewed\n\n1. Add a mistake\n2. List mistakes\n3. Mark a mistake reviewed\n4. Show topic summary\n5. Exit\nChoose an option: Goodbye.\n",
+          "stderr": "",
+          "returncode": 0
+        }
+      ]
+    },
+    {
+      "name": "Required fields, raw tabs, menu errors, trimming and Unicode",
+      "result": "PASS",
+      "sessions": [
+        {
+          "input": "abc\n99\n1\n\tbad\n   \n Calculus I \n\n Chain Rule \n\n Note, \"quoted\" café α 中文 \n2\n5\n",
+          "stdout": "Exam Practice Error Log\n\n1. Add a mistake\n2. List mistakes\n3. Mark a mistake reviewed\n4. Show topic summary\n5. Exit\nChoose an option: Invalid choice.\n\n1. Add a mistake\n2. List mistakes\n3. Mark a mistake reviewed\n4. Show topic summary\n5. Exit\nChoose an option: Invalid choice.\n\n1. Add a mistake\n2. List mistakes\n3. Mark a mistake reviewed\n4. Show topic summary\n5. Exit\nChoose an option: Course: Tabs are not allowed.\nCourse: This field cannot be blank.\nCourse: Topic: This field cannot be blank.\nTopic: Note: This field cannot be blank.\nNote: Saved entry 1.\n\n1. Add a mistake\n2. List mistakes\n3. Mark a mistake reviewed\n4. Show topic summary\n5. Exit\nChoose an option: ID: 1 | Course: Calculus I | Topic: Chain Rule | Note: Note, \"quoted\" café α 中文 | Status: Unreviewed\n\n1. Add a mistake\n2. List mistakes\n3. Mark a mistake reviewed\n4. Show topic summary\n5. Exit\nChoose an option: Goodbye.\n",
+          "stderr": "",
+          "returncode": 0
+        }
+      ]
+    },
+    {
+      "name": "EOF before completing Add (0 lines supplied)",
+      "result": "PASS",
+      "sessions": [
+        {
+          "input": "",
+          "stdout": "Exam Practice Error Log\n\n1. Add a mistake\n2. List mistakes\n3. Mark a mistake reviewed\n4. Show topic summary\n5. Exit\nChoose an option: Goodbye.\n",
+          "stderr": "",
+          "returncode": 0
+        }
+      ]
+    },
+    {
+      "name": "EOF before completing Add (1 lines supplied)",
+      "result": "PASS",
+      "sessions": [
+        {
+          "input": "1\n",
+          "stdout": "Exam Practice Error Log\n\n1. Add a mistake\n2. List mistakes\n3. Mark a mistake reviewed\n4. Show topic summary\n5. Exit\nChoose an option: Course: Goodbye.\n",
+          "stderr": "",
+          "returncode": 0
+        }
+      ]
+    },
+    {
+      "name": "EOF before completing Add (2 lines supplied)",
+      "result": "PASS",
+      "sessions": [
+        {
+          "input": "1\nCalculus I\n",
+          "stdout": "Exam Practice Error Log\n\n1. Add a mistake\n2. List mistakes\n3. Mark a mistake reviewed\n4. Show topic summary\n5. Exit\nChoose an option: Course: Topic: Goodbye.\n",
+          "stderr": "",
+          "returncode": 0
+        }
+      ]
+    },
+    {
+      "name": "EOF before completing Add (3 lines supplied)",
+      "result": "PASS",
+      "sessions": [
+        {
+          "input": "1\nCalculus I\nChain Rule\n",
+          "stdout": "Exam Practice Error Log\n\n1. Add a mistake\n2. List mistakes\n3. Mark a mistake reviewed\n4. Show topic summary\n5. Exit\nChoose an option: Course: Topic: Note: Goodbye.\n",
+          "stderr": "",
+          "returncode": 0
+        }
+      ]
+    },
+    {
+      "name": "Failed Add keeps memory and next ID unchanged; retry succeeds",
+      "result": "PASS",
+      "sessions": [
+        {
+          "input": "1\nCalculus I\nChain Rule\nPractice 1 Q4\n2\n1\nCalculus I\nChain Rule\nPractice 1 Q4\n5\n",
+          "stdout": "Exam Practice Error Log\n\n1. Add a mistake\n2. List mistakes\n3. Mark a mistake reviewed\n4. Show topic summary\n5. Exit\nChoose an option: Course: Topic: Note: Could not save change: /tmp/exam-log-test-t7__6qpn/errors-15647741828289149877.tmp -> /tmp/exam-log-test-t7__6qpn/errors.tsv: Is a directory\n\n1. Add a mistake\n2. List mistakes\n3. Mark a mistake reviewed\n4. Show topic summary\n5. Exit\nChoose an option: No mistakes logged yet.\n\n1. Add a mistake\n2. List mistakes\n3. Mark a mistake reviewed\n4. Show topic summary\n5. Exit\nChoose an option: Course: Topic: Note: Saved entry 1.\n\n1. Add a mistake\n2. List mistakes\n3. Mark a mistake reviewed\n4. Show topic summary\n5. Exit\nChoose an option: Goodbye.\n",
+          "stderr": "",
+          "returncode": 0,
+          "fault": "Destination replaced with nonempty directory after startup"
+        }
+      ]
+    },
+    {
+      "name": "Restart, exact header, retained data and continued ID 5",
+      "result": "PASS",
+      "sessions": [
+        {
+          "input": "1\nCalculus I\nChain Rule\nPractice 1 Q4\n1\nCalculus I\nchain rule\nPractice 2 Q7\n1\nCalculus I\nImplicit Differentiation\nPractice 3 Q2\n1\nPsychology\nEmotion\nPractice 1 Q6\n5\n",
+          "stdout": "Exam Practice Error Log\n\n1. Add a mistake\n2. List mistakes\n3. Mark a mistake reviewed\n4. Show topic summary\n5. Exit\nChoose an option: Course: Topic: Note: Saved entry 1.\n\n1. Add a mistake\n2. List mistakes\n3. Mark a mistake reviewed\n4. Show topic summary\n5. Exit\nChoose an option: Course: Topic: Note: Saved entry 2.\n\n1. Add a mistake\n2. List mistakes\n3. Mark a mistake reviewed\n4. Show topic summary\n5. Exit\nChoose an option: Course: Topic: Note: Saved entry 3.\n\n1. Add a mistake\n2. List mistakes\n3. Mark a mistake reviewed\n4. Show topic summary\n5. Exit\nChoose an option: Course: Topic: Note: Saved entry 4.\n\n1. Add a mistake\n2. List mistakes\n3. Mark a mistake reviewed\n4. Show topic summary\n5. Exit\nChoose an option: Goodbye.\n",
+          "stderr": "",
+          "returncode": 0
+        },
+        {
+          "input": "2\n5\n",
+          "stdout": "Exam Practice Error Log\n\n1. Add a mistake\n2. List mistakes\n3. Mark a mistake reviewed\n4. Show topic summary\n5. Exit\nChoose an option: ID: 1 | Course: Calculus I | Topic: Chain Rule | Note: Practice 1 Q4 | Status: Unreviewed\nID: 2 | Course: Calculus I | Topic: chain rule | Note: Practice 2 Q7 | Status: Unreviewed\nID: 3 | Course: Calculus I | Topic: Implicit Differentiation | Note: Practice 3 Q2 | Status: Unreviewed\nID: 4 | Course: Psychology | Topic: Emotion | Note: Practice 1 Q6 | Status: Unreviewed\n\n1. Add a mistake\n2. List mistakes\n3. Mark a mistake reviewed\n4. Show topic summary\n5. Exit\nChoose an option: Goodbye.\n",
+          "stderr": "",
+          "returncode": 0
+        },
+        {
+          "input": "1\nCalculus I\nLimits\nPractice 4 Q1\n2\n5\n",
+          "stdout": "Exam Practice Error Log\n\n1. Add a mistake\n2. List mistakes\n3. Mark a mistake reviewed\n4. Show topic summary\n5. Exit\nChoose an option: Course: Topic: Note: Saved entry 5.\n\n1. Add a mistake\n2. List mistakes\n3. Mark a mistake reviewed\n4. Show topic summary\n5. Exit\nChoose an option: ID: 1 | Course: Calculus I | Topic: Chain Rule | Note: Practice 1 Q4 | Status: Unreviewed\nID: 2 | Course: Calculus I | Topic: chain rule | Note: Practice 2 Q7 | Status: Unreviewed\nID: 3 | Course: Calculus I | Topic: Implicit Differentiation | Note: Practice 3 Q2 | Status: Unreviewed\nID: 4 | Course: Psychology | Topic: Emotion | Note: Practice 1 Q6 | Status: Unreviewed\nID: 5 | Course: Calculus I | Topic: Limits | Note: Practice 4 Q1 | Status: Unreviewed\n\n1. Add a mistake\n2. List mistakes\n3. Mark a mistake reviewed\n4. Show topic summary\n5. Exit\nChoose an option: Goodbye.\n",
+          "stderr": "",
+          "returncode": 0
+        }
+      ]
+    },
+    {
+      "name": "Empty storage: zero-byte",
+      "result": "PASS",
+      "sessions": [
+        {
+          "input": "2\n5\n",
+          "stdout": "Exam Practice Error Log\n\n1. Add a mistake\n2. List mistakes\n3. Mark a mistake reviewed\n4. Show topic summary\n5. Exit\nChoose an option: No mistakes logged yet.\n\n1. Add a mistake\n2. List mistakes\n3. Mark a mistake reviewed\n4. Show topic summary\n5. Exit\nChoose an option: Goodbye.\n",
+          "stderr": "",
+          "returncode": 0
+        },
+        {
+          "input": "1\nCalculus I\nChain Rule\nPractice 1 Q4\n5\n",
+          "stdout": "Exam Practice Error Log\n\n1. Add a mistake\n2. List mistakes\n3. Mark a mistake reviewed\n4. Show topic summary\n5. Exit\nChoose an option: Course: Topic: Note: Saved entry 1.\n\n1. Add a mistake\n2. List mistakes\n3. Mark a mistake reviewed\n4. Show topic summary\n5. Exit\nChoose an option: Goodbye.\n",
+          "stderr": "",
+          "returncode": 0
+        }
+      ]
+    },
+    {
+      "name": "Empty storage: header-only",
+      "result": "PASS",
+      "sessions": [
+        {
+          "input": "2\n5\n",
+          "stdout": "Exam Practice Error Log\n\n1. Add a mistake\n2. List mistakes\n3. Mark a mistake reviewed\n4. Show topic summary\n5. Exit\nChoose an option: No mistakes logged yet.\n\n1. Add a mistake\n2. List mistakes\n3. Mark a mistake reviewed\n4. Show topic summary\n5. Exit\nChoose an option: Goodbye.\n",
+          "stderr": "",
+          "returncode": 0
+        },
+        {
+          "input": "1\nCalculus I\nChain Rule\nPractice 1 Q4\n5\n",
+          "stdout": "Exam Practice Error Log\n\n1. Add a mistake\n2. List mistakes\n3. Mark a mistake reviewed\n4. Show topic summary\n5. Exit\nChoose an option: Course: Topic: Note: Saved entry 1.\n\n1. Add a mistake\n2. List mistakes\n3. Mark a mistake reviewed\n4. Show topic summary\n5. Exit\nChoose an option: Goodbye.\n",
+          "stderr": "",
+          "returncode": 0
+        }
+      ]
+    },
+    {
+      "name": "Reject storage: wrong header",
+      "result": "PASS",
+      "sessions": [
+        {
+          "input": "1\nshould\nnot\nsave\n5\n",
+          "stdout": "Exam Practice Error Log\nCould not load log: errors.tsv, line 1: Invalid header.\n",
+          "stderr": "",
+          "returncode": 0
+        }
+      ]
+    },
+    {
+      "name": "Reject storage: newline LF only",
+      "result": "PASS",
+      "sessions": [
+        {
+          "input": "1\nshould\nnot\nsave\n5\n",
+          "stdout": "Exam Practice Error Log\nCould not load log: errors.tsv, line 1: Invalid header.\n",
+          "stderr": "",
+          "returncode": 0
+        }
+      ]
+    },
+    {
+      "name": "Reject storage: newline CRLF only",
+      "result": "PASS",
+      "sessions": [
+        {
+          "input": "1\nshould\nnot\nsave\n5\n",
+          "stdout": "Exam Practice Error Log\nCould not load log: errors.tsv, line 1: Invalid header.\n",
+          "stderr": "",
+          "returncode": 0
+        }
+      ]
+    },
+    {
+      "name": "Reject storage: blank data row",
+      "result": "PASS",
+      "sessions": [
+        {
+          "input": "1\nshould\nnot\nsave\n5\n",
+          "stdout": "Exam Practice Error Log\nCould not load log: errors.tsv, line 2: Expected exactly five tab-separated fields.\n",
+          "stderr": "",
+          "returncode": 0
+        }
+      ]
+    },
+    {
+      "name": "Reject storage: four columns",
+      "result": "PASS",
+      "sessions": [
+        {
+          "input": "1\nshould\nnot\nsave\n5\n",
+          "stdout": "Exam Practice Error Log\nCould not load log: errors.tsv, line 2: Expected exactly five tab-separated fields.\n",
+          "stderr": "",
+          "returncode": 0
+        }
+      ]
+    },
+    {
+      "name": "Reject storage: six columns",
+      "result": "PASS",
+      "sessions": [
+        {
+          "input": "1\nshould\nnot\nsave\n5\n",
+          "stdout": "Exam Practice Error Log\nCould not load log: errors.tsv, line 2: Expected exactly five tab-separated fields.\n",
+          "stderr": "",
+          "returncode": 0
+        }
+      ]
+    },
+    {
+      "name": "Reject storage: duplicate ID",
+      "result": "PASS",
+      "sessions": [
+        {
+          "input": "1\nshould\nnot\nsave\n5\n",
+          "stdout": "Exam Practice Error Log\nCould not load log: errors.tsv, line 3: Duplicate ID.\n",
+          "stderr": "",
+          "returncode": 0
+        }
+      ]
+    },
+    {
+      "name": "Reject storage: zero ID",
+      "result": "PASS",
+      "sessions": [
+        {
+          "input": "1\nshould\nnot\nsave\n5\n",
+          "stdout": "Exam Practice Error Log\nCould not load log: errors.tsv, line 2: Invalid ID.\n",
+          "stderr": "",
+          "returncode": 0
+        }
+      ]
+    },
+    {
+      "name": "Reject storage: negative ID",
+      "result": "PASS",
+      "sessions": [
+        {
+          "input": "1\nshould\nnot\nsave\n5\n",
+          "stdout": "Exam Practice Error Log\nCould not load log: errors.tsv, line 2: Invalid ID.\n",
+          "stderr": "",
+          "returncode": 0
+        }
+      ]
+    },
+    {
+      "name": "Reject storage: ID above int range",
+      "result": "PASS",
+      "sessions": [
+        {
+          "input": "1\nshould\nnot\nsave\n5\n",
+          "stdout": "Exam Practice Error Log\nCould not load log: errors.tsv, line 2: Invalid ID.\n",
+          "stderr": "",
+          "returncode": 0
+        }
+      ]
+    },
+    {
+      "name": "Reject storage: nondecimal ID",
+      "result": "PASS",
+      "sessions": [
+        {
+          "input": "1\nshould\nnot\nsave\n5\n",
+          "stdout": "Exam Practice Error Log\nCould not load log: errors.tsv, line 2: Invalid ID.\n",
+          "stderr": "",
+          "returncode": 0
+        }
+      ]
+    },
+    {
+      "name": "Reject storage: plus-prefixed ID",
+      "result": "PASS",
+      "sessions": [
+        {
+          "input": "1\nshould\nnot\nsave\n5\n",
+          "stdout": "Exam Practice Error Log\nCould not load log: errors.tsv, line 2: Invalid ID.\n",
+          "stderr": "",
+          "returncode": 0
+        }
+      ]
+    },
+    {
+      "name": "Reject storage: invalid boolean",
+      "result": "PASS",
+      "sessions": [
+        {
+          "input": "1\nshould\nnot\nsave\n5\n",
+          "stdout": "Exam Practice Error Log\nCould not load log: errors.tsv, line 2: Review status must be true or false.\n",
+          "stderr": "",
+          "returncode": 0
+        }
+      ]
+    },
+    {
+      "name": "Reject storage: empty final column",
+      "result": "PASS",
+      "sessions": [
+        {
+          "input": "1\nshould\nnot\nsave\n5\n",
+          "stdout": "Exam Practice Error Log\nCould not load log: errors.tsv, line 2: Review status must be true or false.\n",
+          "stderr": "",
+          "returncode": 0
+        }
+      ]
+    },
+    {
+      "name": "Reject storage: whitespace-only text",
+      "result": "PASS",
+      "sessions": [
+        {
+          "input": "1\nshould\nnot\nsave\n5\n",
+          "stdout": "Exam Practice Error Log\nCould not load log: errors.tsv, line 2: This field cannot be blank.\n",
+          "stderr": "",
+          "returncode": 0
+        }
+      ]
+    },
+    {
+      "name": "Reject storage: invalid UTF-8",
+      "result": "PASS",
+      "sessions": [
+        {
+          "input": "1\nshould\nnot\nsave\n5\n",
+          "stdout": "Exam Practice Error Log\nCould not load log: errors.tsv: Input length = 1\n",
+          "stderr": "",
+          "returncode": 0
+        }
+      ]
+    },
+    {
+      "name": "CRLF, sorted loaded IDs, trimming without rewrite and next-save canonicalization",
+      "result": "PASS",
+      "sessions": [
+        {
+          "input": "2\n5\n",
+          "stdout": "Exam Practice Error Log\n\n1. Add a mistake\n2. List mistakes\n3. Mark a mistake reviewed\n4. Show topic summary\n5. Exit\nChoose an option: ID: 1 | Course: Course | Topic: Topic | Note: First | Status: Reviewed\nID: 3 | Course: Course | Topic: Topic | Note: Note | Status: Unreviewed\n\n1. Add a mistake\n2. List mistakes\n3. Mark a mistake reviewed\n4. Show topic summary\n5. Exit\nChoose an option: Goodbye.\n",
+          "stderr": "",
+          "returncode": 0
+        },
+        {
+          "input": "1\nCourse\nTopic\nNext\n5\n",
+          "stdout": "Exam Practice Error Log\n\n1. Add a mistake\n2. List mistakes\n3. Mark a mistake reviewed\n4. Show topic summary\n5. Exit\nChoose an option: Course: Topic: Note: Saved entry 4.\n\n1. Add a mistake\n2. List mistakes\n3. Mark a mistake reviewed\n4. Show topic summary\n5. Exit\nChoose an option: Goodbye.\n",
+          "stderr": "",
+          "returncode": 0
+        }
+      ]
+    },
+    {
+      "name": "Integer.MAX_VALUE blocks Add and preserves List",
+      "result": "PASS",
+      "sessions": [
+        {
+          "input": "1\n2\n5\n",
+          "stdout": "Exam Practice Error Log\n\n1. Add a mistake\n2. List mistakes\n3. Mark a mistake reviewed\n4. Show topic summary\n5. Exit\nChoose an option: Cannot add another mistake: ID limit reached.\n\n1. Add a mistake\n2. List mistakes\n3. Mark a mistake reviewed\n4. Show topic summary\n5. Exit\nChoose an option: ID: 2147483647 | Course: c | Topic: t | Note: n | Status: Unreviewed\n\n1. Add a mistake\n2. List mistakes\n3. Mark a mistake reviewed\n4. Show topic summary\n5. Exit\nChoose an option: Goodbye.\n",
+          "stderr": "",
+          "returncode": 0
+        }
+      ]
+    },
+    {
+      "name": "Unreadable log path stops startup",
+      "result": "PASS",
+      "sessions": [
+        {
+          "input": "5\n",
+          "stdout": "Exam Practice Error Log\nCould not load log: errors.tsv: Is a directory\n",
+          "stderr": "",
+          "returncode": 0
+        }
+      ]
+    },
+    {
+      "name": "Failed Review keeps memory unchanged; retry succeeds",
+      "result": "PASS",
+      "sessions": [
+        {
+          "input": "3\n1\n2\n3\n1\n5\n",
+          "stdout": "Exam Practice Error Log\n\n1. Add a mistake\n2. List mistakes\n3. Mark a mistake reviewed\n4. Show topic summary\n5. Exit\nChoose an option: Entry ID: Could not save change: /tmp/exam-log-test-n2_gii04/errors-3366253606022923623.tmp -> /tmp/exam-log-test-n2_gii04/errors.tsv: Is a directory\n\n1. Add a mistake\n2. List mistakes\n3. Mark a mistake reviewed\n4. Show topic summary\n5. Exit\nChoose an option: ID: 1 | Course: Calculus I | Topic: Chain Rule | Note: Practice 1 Q4 | Status: Unreviewed\nID: 2 | Course: Calculus I | Topic: chain rule | Note: Practice 2 Q7 | Status: Unreviewed\nID: 3 | Course: Calculus I | Topic: Implicit Differentiation | Note: Practice 3 Q2 | Status: Unreviewed\nID: 4 | Course: Psychology | Topic: Emotion | Note: Practice 1 Q6 | Status: Unreviewed\n\n1. Add a mistake\n2. List mistakes\n3. Mark a mistake reviewed\n4. Show topic summary\n5. Exit\nChoose an option: Entry ID: Marked entry 1 reviewed.\n\n1. Add a mistake\n2. List mistakes\n3. Mark a mistake reviewed\n4. Show topic summary\n5. Exit\nChoose an option: Goodbye.\n",
+          "stderr": "",
+          "returncode": 0,
+          "fault": "Destination replaced with nonempty directory after startup"
+        }
+      ]
+    },
+    {
+      "name": "AC02/AC03: targeted persistent Review; repeated and unknown IDs read-only",
+      "result": "PASS",
+      "sessions": [
+        {
+          "input": "3\n1\n2\n5\n",
+          "stdout": "Exam Practice Error Log\n\n1. Add a mistake\n2. List mistakes\n3. Mark a mistake reviewed\n4. Show topic summary\n5. Exit\nChoose an option: Entry ID: Marked entry 1 reviewed.\n\n1. Add a mistake\n2. List mistakes\n3. Mark a mistake reviewed\n4. Show topic summary\n5. Exit\nChoose an option: ID: 1 | Course: Calculus I | Topic: Chain Rule | Note: Practice 1 Q4 | Status: Reviewed\nID: 2 | Course: Calculus I | Topic: chain rule | Note: Practice 2 Q7 | Status: Unreviewed\nID: 3 | Course: Calculus I | Topic: Implicit Differentiation | Note: Practice 3 Q2 | Status: Unreviewed\nID: 4 | Course: Psychology | Topic: Emotion | Note: Practice 1 Q6 | Status: Unreviewed\n\n1. Add a mistake\n2. List mistakes\n3. Mark a mistake reviewed\n4. Show topic summary\n5. Exit\nChoose an option: Goodbye.\n",
+          "stderr": "",
+          "returncode": 0
+        },
+        {
+          "input": "3\n1\n3\n999\n2\n5\n",
+          "stdout": "Exam Practice Error Log\n\n1. Add a mistake\n2. List mistakes\n3. Mark a mistake reviewed\n4. Show topic summary\n5. Exit\nChoose an option: Entry ID: Entry 1 is already reviewed.\n\n1. Add a mistake\n2. List mistakes\n3. Mark a mistake reviewed\n4. Show topic summary\n5. Exit\nChoose an option: Entry ID: No entry with that ID.\n\n1. Add a mistake\n2. List mistakes\n3. Mark a mistake reviewed\n4. Show topic summary\n5. Exit\nChoose an option: ID: 1 | Course: Calculus I | Topic: Chain Rule | Note: Practice 1 Q4 | Status: Reviewed\nID: 2 | Course: Calculus I | Topic: chain rule | Note: Practice 2 Q7 | Status: Unreviewed\nID: 3 | Course: Calculus I | Topic: Implicit Differentiation | Note: Practice 3 Q2 | Status: Unreviewed\nID: 4 | Course: Psychology | Topic: Emotion | Note: Practice 1 Q6 | Status: Unreviewed\n\n1. Add a mistake\n2. List mistakes\n3. Mark a mistake reviewed\n4. Show topic summary\n5. Exit\nChoose an option: Goodbye.\n",
+          "stderr": "",
+          "returncode": 0
+        }
+      ]
+    },
+    {
+      "name": "Review rejects malformed and out-of-range IDs without rewriting",
+      "result": "PASS",
+      "sessions": [
+        {
+          "input": "3\nword\n3\n0\n3\n-1\n3\n2147483648\n3\n\n3\n+1\n3\n1.0\n5\n",
+          "stdout": "Exam Practice Error Log\n\n1. Add a mistake\n2. List mistakes\n3. Mark a mistake reviewed\n4. Show topic summary\n5. Exit\nChoose an option: Entry ID: Invalid ID.\n\n1. Add a mistake\n2. List mistakes\n3. Mark a mistake reviewed\n4. Show topic summary\n5. Exit\nChoose an option: Entry ID: Invalid ID.\n\n1. Add a mistake\n2. List mistakes\n3. Mark a mistake reviewed\n4. Show topic summary\n5. Exit\nChoose an option: Entry ID: Invalid ID.\n\n1. Add a mistake\n2. List mistakes\n3. Mark a mistake reviewed\n4. Show topic summary\n5. Exit\nChoose an option: Entry ID: Invalid ID.\n\n1. Add a mistake\n2. List mistakes\n3. Mark a mistake reviewed\n4. Show topic summary\n5. Exit\nChoose an option: Entry ID: Invalid ID.\n\n1. Add a mistake\n2. List mistakes\n3. Mark a mistake reviewed\n4. Show topic summary\n5. Exit\nChoose an option: Entry ID: Invalid ID.\n\n1. Add a mistake\n2. List mistakes\n3. Mark a mistake reviewed\n4. Show topic summary\n5. Exit\nChoose an option: Entry ID: Invalid ID.\n\n1. Add a mistake\n2. List mistakes\n3. Mark a mistake reviewed\n4. Show topic summary\n5. Exit\nChoose an option: Goodbye.\n",
+          "stderr": "",
+          "returncode": 0
+        }
+      ]
+    },
+    {
+      "name": "EOF during Review preserves saved state",
+      "result": "PASS",
+      "sessions": [
+        {
+          "input": "3\n",
+          "stdout": "Exam Practice Error Log\n\n1. Add a mistake\n2. List mistakes\n3. Mark a mistake reviewed\n4. Show topic summary\n5. Exit\nChoose an option: Entry ID: Goodbye.\n",
+          "stderr": "",
+          "returncode": 0
+        }
+      ]
+    },
+    {
+      "name": "AC02: normalized Summary, descending counts, Review update and alphabetical tie",
+      "result": "PASS",
+      "sessions": [
+        {
+          "input": "4\n CALCULUS I \n5\n",
+          "stdout": "Exam Practice Error Log\n\n1. Add a mistake\n2. List mistakes\n3. Mark a mistake reviewed\n4. Show topic summary\n5. Exit\nChoose an option: Course: chain rule: 2 unreviewed\nimplicit differentiation: 1 unreviewed\n\n1. Add a mistake\n2. List mistakes\n3. Mark a mistake reviewed\n4. Show topic summary\n5. Exit\nChoose an option: Goodbye.\n",
+          "stderr": "",
+          "returncode": 0
+        },
+        {
+          "input": "3\n1\n5\n",
+          "stdout": "Exam Practice Error Log\n\n1. Add a mistake\n2. List mistakes\n3. Mark a mistake reviewed\n4. Show topic summary\n5. Exit\nChoose an option: Entry ID: Marked entry 1 reviewed.\n\n1. Add a mistake\n2. List mistakes\n3. Mark a mistake reviewed\n4. Show topic summary\n5. Exit\nChoose an option: Goodbye.\n",
+          "stderr": "",
+          "returncode": 0
+        },
+        {
+          "input": "4\ncalculus i\n5\n",
+          "stdout": "Exam Practice Error Log\n\n1. Add a mistake\n2. List mistakes\n3. Mark a mistake reviewed\n4. Show topic summary\n5. Exit\nChoose an option: Course: chain rule: 1 unreviewed\nimplicit differentiation: 1 unreviewed\n\n1. Add a mistake\n2. List mistakes\n3. Mark a mistake reviewed\n4. Show topic summary\n5. Exit\nChoose an option: Goodbye.\n",
+          "stderr": "",
+          "returncode": 0
+        }
+      ]
+    },
+    {
+      "name": "AC05: course isolation, fully reviewed and unknown course summaries",
+      "result": "PASS",
+      "sessions": [
+        {
+          "input": "4\nPsychology\n5\n",
+          "stdout": "Exam Practice Error Log\n\n1. Add a mistake\n2. List mistakes\n3. Mark a mistake reviewed\n4. Show topic summary\n5. Exit\nChoose an option: Course: emotion: 1 unreviewed\n\n1. Add a mistake\n2. List mistakes\n3. Mark a mistake reviewed\n4. Show topic summary\n5. Exit\nChoose an option: Goodbye.\n",
+          "stderr": "",
+          "returncode": 0
+        },
+        {
+          "input": "3\n4\n5\n",
+          "stdout": "Exam Practice Error Log\n\n1. Add a mistake\n2. List mistakes\n3. Mark a mistake reviewed\n4. Show topic summary\n5. Exit\nChoose an option: Entry ID: Marked entry 4 reviewed.\n\n1. Add a mistake\n2. List mistakes\n3. Mark a mistake reviewed\n4. Show topic summary\n5. Exit\nChoose an option: Goodbye.\n",
+          "stderr": "",
+          "returncode": 0
+        },
+        {
+          "input": "4\nPsychology\n4\nUnknown\n2\n5\n",
+          "stdout": "Exam Practice Error Log\n\n1. Add a mistake\n2. List mistakes\n3. Mark a mistake reviewed\n4. Show topic summary\n5. Exit\nChoose an option: Course: No unreviewed mistakes for this course.\n\n1. Add a mistake\n2. List mistakes\n3. Mark a mistake reviewed\n4. Show topic summary\n5. Exit\nChoose an option: Course: No unreviewed mistakes for this course.\n\n1. Add a mistake\n2. List mistakes\n3. Mark a mistake reviewed\n4. Show topic summary\n5. Exit\nChoose an option: ID: 1 | Course: Calculus I | Topic: Chain Rule | Note: Practice 1 Q4 | Status: Unreviewed\nID: 2 | Course: Calculus I | Topic: chain rule | Note: Practice 2 Q7 | Status: Unreviewed\nID: 3 | Course: Calculus I | Topic: Implicit Differentiation | Note: Practice 3 Q2 | Status: Unreviewed\nID: 4 | Course: Psychology | Topic: Emotion | Note: Practice 1 Q6 | Status: Reviewed\n\n1. Add a mistake\n2. List mistakes\n3. Mark a mistake reviewed\n4. Show topic summary\n5. Exit\nChoose an option: Goodbye.\n",
+          "stderr": "",
+          "returncode": 0
+        }
+      ]
+    },
+    {
+      "name": "Blank required Summary course and EOF",
+      "result": "PASS",
+      "sessions": [
+        {
+          "input": "4\n\n",
+          "stdout": "Exam Practice Error Log\n\n1. Add a mistake\n2. List mistakes\n3. Mark a mistake reviewed\n4. Show topic summary\n5. Exit\nChoose an option: Course: This field cannot be blank.\nCourse: Goodbye.\n",
+          "stderr": "",
+          "returncode": 0
+        }
+      ]
+    },
+    {
+      "name": "Storage API: failed saves, raw separators, validation and temp-file cleanup",
+      "result": "PASS",
+      "sessions": [
+        {
+          "command": "StorageChecks",
+          "stdout": "PASS Missing log loads empty\nPASS Bare relative path saves and orders numeric IDs\nPASS Trimmed text and Unicode round-trip\nPASS Save reports failure\nPASS Duplicate validation preserves destination\nPASS Save reports failure\nPASS Null-entry validation preserves destination\nPASS Save reports failure\nPASS Null-list validation preserves destination\nPASS Save reports failure\nPASS Failed save does not create a parent directory\nPASS Save reports failure\nPASS Failed replacement preserves existing directory\nPASS Failed replacement cleans up its temporary file\nPASS Reject raw empty, tab or newline field\nPASS Reject raw empty, tab or newline field\nPASS Reject raw empty, tab or newline field\nPASS Reject raw empty, tab or newline field\nPASS Reject raw empty, tab or newline field\nPASS Reject raw empty, tab or newline field\nPASS Reject invalid decimal ID\nPASS Reject invalid decimal ID\nPASS Reject invalid decimal ID\nPASS Reject invalid decimal ID\nPASS Reject invalid decimal ID\nPASS Reject invalid decimal ID\nStorage checks passed: 26\n",
+          "stderr": "",
+          "returncode": 0
+        }
+      ]
+    }
+  ]
+}

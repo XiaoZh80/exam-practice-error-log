@@ -183,3 +183,7 @@ Seven isolated checks passed on Linux with JDK 17.0.21.1. See [m3.json](results/
 ## M5 — Review
 
 35 checks passed on Linux / JDK 17.0.21.1; [m5.json](results/m5.json) contains transcripts. Review persists only the selected status. Repeated, unknown and invalid IDs preserve bytes and modification time. Interactive failed Review leaves memory unchanged, then succeeds after the destination is restored.
+
+## M6 — Summary
+
+38 checks passed on Linux / JDK 17.0.21.1; see [m6.json](results/m6.json). Summary combines case-insensitive topics, ranks by descending unreviewed count and alphabetical ties, reflects Review immediately, and excludes reviewed/other-course entries. Empty, unknown-course and EOF paths passed.
