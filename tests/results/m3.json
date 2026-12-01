@@ -1,0 +1,99 @@
+{
+  "stage": "m3",
+  "timestamp_utc": "2026-12-01T01:17:53.691608+00:00",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "java": "openjdk version \"17.0.21.1\" 2026-11-17\nOpenJDK Runtime Environment Temurin-17.0.21.1+2 (build 17.0.21.1+2)\nOpenJDK 64-Bit Server VM Temurin-17.0.21.1+2 (build 17.0.21.1+2, mixed mode, sharing)",
+  "source_sha256": {
+    "src/ErrorEntry.java": "e6fd58f7713c4ce6874da4d4c1907f56afe36f1924c43cb35926f9e3803c597c",
+    "src/Main.java": "82c5dd3fe16122de9d873d15c83457d1fb5a006da2acb60718881e2413f442f6"
+  },
+  "elapsed_seconds": 1.161,
+  "passed": 7,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "Empty list and clean exit",
+      "result": "PASS",
+      "sessions": [
+        {
+          "input": "2\n0\n",
+          "stdout": "Exam Practice Error Log\nEntries are kept in memory only for now.\n\n1. Add a mistake\n2. List mistakes\n0. Exit\nChoose an option: No mistakes logged yet.\n\n1. Add a mistake\n2. List mistakes\n0. Exit\nChoose an option: Goodbye.\n",
+          "stderr": "",
+          "returncode": 0
+        }
+      ]
+    },
+    {
+      "name": "AC01: four-entry Add/List fixture",
+      "result": "PASS",
+      "sessions": [
+        {
+          "input": "1\nCalculus I\nChain Rule\nPractice 1 Q4\n1\nCalculus I\nchain rule\nPractice 2 Q7\n1\nCalculus I\nImplicit Differentiation\nPractice 3 Q2\n1\nPsychology\nEmotion\nPractice 1 Q6\n2\n0\n",
+          "stdout": "Exam Practice Error Log\nEntries are kept in memory only for now.\n\n1. Add a mistake\n2. List mistakes\n0. Exit\nChoose an option: Course: Topic: Note: Mistake added. ID: 1\n\n1. Add a mistake\n2. List mistakes\n0. Exit\nChoose an option: Course: Topic: Note: Mistake added. ID: 2\n\n1. Add a mistake\n2. List mistakes\n0. Exit\nChoose an option: Course: Topic: Note: Mistake added. ID: 3\n\n1. Add a mistake\n2. List mistakes\n0. Exit\nChoose an option: Course: Topic: Note: Mistake added. ID: 4\n\n1. Add a mistake\n2. List mistakes\n0. Exit\nChoose an option: ID: 1 | Course: Calculus I | Topic: Chain Rule | Note: Practice 1 Q4 | Status: Unreviewed\nID: 2 | Course: Calculus I | Topic: chain rule | Note: Practice 2 Q7 | Status: Unreviewed\nID: 3 | Course: Calculus I | Topic: Implicit Differentiation | Note: Practice 3 Q2 | Status: Unreviewed\nID: 4 | Course: Psychology | Topic: Emotion | Note: Practice 1 Q6 | Status: Unreviewed\n\n1. Add a mistake\n2. List mistakes\n0. Exit\nChoose an option: Goodbye.\n",
+          "stderr": "",
+          "returncode": 0
+        }
+      ]
+    },
+    {
+      "name": "Required fields, raw tabs, menu errors, trimming and Unicode",
+      "result": "PASS",
+      "sessions": [
+        {
+          "input": "abc\n99\n1\n\tbad\n   \n Calculus I \n\n Chain Rule \n\n Note, \"quoted\" café α 中文 \n2\n0\n",
+          "stdout": "Exam Practice Error Log\nEntries are kept in memory only for now.\n\n1. Add a mistake\n2. List mistakes\n0. Exit\nChoose an option: Invalid choice.\n\n1. Add a mistake\n2. List mistakes\n0. Exit\nChoose an option: Invalid choice.\n\n1. Add a mistake\n2. List mistakes\n0. Exit\nChoose an option: Course: Tabs are not allowed.\nCourse: This field cannot be blank.\nCourse: Topic: This field cannot be blank.\nTopic: Note: This field cannot be blank.\nNote: Mistake added. ID: 1\n\n1. Add a mistake\n2. List mistakes\n0. Exit\nChoose an option: ID: 1 | Course: Calculus I | Topic: Chain Rule | Note: Note, \"quoted\" café α 中文 | Status: Unreviewed\n\n1. Add a mistake\n2. List mistakes\n0. Exit\nChoose an option: Goodbye.\n",
+          "stderr": "",
+          "returncode": 0
+        }
+      ]
+    },
+    {
+      "name": "EOF before completing Add (0 lines supplied)",
+      "result": "PASS",
+      "sessions": [
+        {
+          "input": "",
+          "stdout": "Exam Practice Error Log\nEntries are kept in memory only for now.\n\n1. Add a mistake\n2. List mistakes\n0. Exit\nChoose an option: Goodbye.\n",
+          "stderr": "",
+          "returncode": 0
+        }
+      ]
+    },
+    {
+      "name": "EOF before completing Add (1 lines supplied)",
+      "result": "PASS",
+      "sessions": [
+        {
+          "input": "1\n",
+          "stdout": "Exam Practice Error Log\nEntries are kept in memory only for now.\n\n1. Add a mistake\n2. List mistakes\n0. Exit\nChoose an option: Course: Goodbye.\n",
+          "stderr": "",
+          "returncode": 0
+        }
+      ]
+    },
+    {
+      "name": "EOF before completing Add (2 lines supplied)",
+      "result": "PASS",
+      "sessions": [
+        {
+          "input": "1\nCalculus I\n",
+          "stdout": "Exam Practice Error Log\nEntries are kept in memory only for now.\n\n1. Add a mistake\n2. List mistakes\n0. Exit\nChoose an option: Course: Topic: Goodbye.\n",
+          "stderr": "",
+          "returncode": 0
+        }
+      ]
+    },
+    {
+      "name": "EOF before completing Add (3 lines supplied)",
+      "result": "PASS",
+      "sessions": [
+        {
+          "input": "1\nCalculus I\nChain Rule\n",
+          "stdout": "Exam Practice Error Log\nEntries are kept in memory only for now.\n\n1. Add a mistake\n2. List mistakes\n0. Exit\nChoose an option: Course: Topic: Note: Goodbye.\n",
+          "stderr": "",
+          "returncode": 0
+        }
+      ]
+    }
+  ]
+}

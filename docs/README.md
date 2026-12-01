@@ -2,7 +2,7 @@
 
 | Asset | File | Status |
 |---|---|---|
-| Feature-prioritization matrix | [feature-prioritization-matrix.md](feature-prioritization-matrix.md) | Draft: owner to review and confirm |
+| Feature-prioritization matrix | [feature-prioritization-matrix.md](feature-prioritization-matrix.md) | Reviewed and approved by Xiao Zhou |
 | System diagram (image) | `system-diagram.png` | Pending: owner to create and export |
 | System diagram (editable source) | e.g. `system-diagram.drawio` | Pending: owner to create |
 | Walkthrough video | Linked from the root README | Pending: recorded at release |

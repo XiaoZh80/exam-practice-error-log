@@ -1,124 +1,91 @@
-# \# Feature-Prioritization Matrix
+# Feature-Prioritization Matrix
 
-# 
+> **Status: reviewed and approved by Xiao Zhou.** Based on PRD v1.2.
 
-# > \*\*Status: reviewed and approved by Xiao Zhou.\*\* Based on PRD v1.2.
+This matrix separates the features needed for the MVP from later improvements, tasks handled by Java's standard library, and ideas excluded from this release.
 
-# 
+**Value** describes how much a feature helps someone record mistakes and decide what to study next. **Effort** estimates the work needed to implement it. **Stage** identifies its planned milestone.
 
-# This matrix separates the features needed for the MVP from later improvements, tasks handled by Java's standard library, and ideas excluded from this release.
+## Do — MVP
 
-# 
+**Important and urgent:** these features are needed for the first working version. Complete and test them before starting filtering.
 
-# \*\*Value\*\* describes how much a feature helps someone record mistakes and decide what to study next. \*\*Effort\*\* estimates the work needed to implement it. \*\*Stage\*\* identifies its planned milestone.
+| Feature | Value | Effort | Stage | Reason |
 
-# 
+|---|---|---|---|---|
 
-# \## Do — MVP
+| Terminal menu | High | Low | M2 | Gives users a clear way to reach each action and exit. |
 
-# 
+| Add a mistake | High | Low | M2 | Records a course, topic and note with a unique ID and an initial Unreviewed status. |
 
-# \*\*Important and urgent:\*\* these features are needed for the first working version. Complete and test them before starting filtering.
+| List mistakes with status | High | Low | M3 | Shows saved entries so users can find and revisit their mistakes. |
 
-# 
+| Save and load errors.tsv | High | High | M4 | Keeps entries between sessions and validates stored data before using it. |
 
-# | Feature | Value | Effort | Stage | Reason |
+| Mark a mistake reviewed | High | Medium | M5 | Separates reviewed entries from outstanding ones while keeping their notes. |
 
-# |---|---|---|---|---|
+| Topic summary by course | High | Medium | M6 | Ranks topics by their number of unreviewed entries to help users choose what to study. |
 
-# | Terminal menu | High | Low | M2 | Gives users a clear way to reach each action and exit. |
+| Shared input validation | Medium | Low | M2–M7 | Handles blank fields, invalid choices and invalid IDs without crashing. |
 
-# | Add a mistake | High | Low | M2 | Records a course, topic and note with a unique ID and an initial Unreviewed status. |
+## Schedule — Planned Improvements
 
-# | List mistakes with status | High | Low | M3 | Shows saved entries so users can find and revisit their mistakes. |
+**Important but not urgent:** these features come after the MVP works. Filtering is the planned enhancement required for App v1.0; the other two are future possibilities.
 
-# | Save and load errors.tsv | High | High | M4 | Keeps entries between sessions and validates stored data before using it. |
+| Feature | Value | Effort | Stage | Reason |
 
-# | Mark a mistake reviewed | High | Medium | M5 | Separates reviewed entries from outstanding ones while keeping their notes. |
+|---|---|---|---|---|
 
-# | Topic summary by course | High | Medium | M6 | Ranks topics by their number of unreviewed entries to help users choose what to study. |
+| Filter by course, topic and review status | High | Medium | F1, App v1.0 | Shows a focused list of matching entries, including their notes. Build on feature/filter-mistakes and merge after feature checks and MVP regression checks pass. |
 
-# | Shared input validation | Medium | Low | M2–M7 | Handles blank fields, invalid choices and invalid IDs without crashing. |
+| Dates on entries with weekly summaries | Medium | High | Future | Helps users track activity over time, but requires a storage-format update and a plan for existing files. |
 
-# 
+| Edit saved entry text | Medium | Medium | Future | Lets users correct typos, but adds another action that changes data and needs reliable saving. |
 
-# \## Schedule — Planned Improvements
+## Delegate — Java Standard-Library Functions
 
-# 
+**Urgent supporting work, but not custom product features:** use existing Java tools for these tasks instead of writing replacements. These tasks still need correct integration and testing.
 
-# \*\*Important but not urgent:\*\* these features come after the MVP works. Filtering is the planned enhancement required for App v1.0; the other two are future possibilities.
+| Need | Standard-library tools | Used in |
 
-# 
+|---|---|---|
 
-# | Feature | Value | Effort | Stage | Reason |
+| Read keyboard input and detect end of input | Scanner.nextLine(), Scanner.hasNextLine() | Menu and prompts |
 
-# |---|---|---|---|---|
+| Trim text and normalize comparisons | String.trim(), String.toLowerCase(Locale.ROOT) | Validation, Summary and Filter |
 
-# | Filter by course, topic and review status | High | Medium | F1, App v1.0 | Shows a focused list of matching entries, including their notes. Build on feature/filter-mistakes and merge after feature checks and MVP regression checks pass. |
+| Parse numeric IDs | Integer.parseInt(), Long.parseLong(), NumberFormatException | Review and loading |
 
-# | Dates on entries with weekly summaries | Medium | High | Future | Helps users track activity over time, but requires a storage-format update and a plan for existing files. |
+| Split TSV rows while preserving empty fields | String.split("\\t", -1) | Loading |
 
-# | Edit saved entry text | Medium | Medium | Future | Lets users correct typos, but adds another action that changes data and needs reliable saving. |
+| Read and write UTF-8 files | Files.readAllLines(), Files.newBufferedWriter(), StandardCharsets.UTF_8 | Storage |
 
-# 
+| Resolve the save directory | Path.toAbsolutePath().normalize().getParent() | Saving |
 
-# \## Delegate — Java Standard-Library Functions
+| Create a temporary file and replace the saved file | Files.createTempFile(), Files.move() | Saving |
 
-# 
+| Count and rank topics | HashMap, List.sort(), Comparator | Summary |
 
-# \*\*Urgent supporting work, but not custom product features:\*\* use existing Java tools for these tasks instead of writing replacements. These tasks still need correct integration and testing.
+Saving will follow the PRD's temporary-file and replacement procedure, including its fallback when atomic moves are unsupported. Using library functions does not remove the need to handle errors.
 
-# 
+## Delete — Excluded Ideas
 
-# | Need | Standard-library tools | Used in |
+**Neither important nor urgent for this release:** these ideas add work without being necessary for the intended workflow.
 
-# |---|---|---|
+| Idea | Reason for excluding it |
 
-# | Read keyboard input and detect end of input | Scanner.nextLine(), Scanner.hasNextLine() | Menu and prompts |
+|---|---|
 
-# | Trim text and normalize comparisons | String.trim(), String.toLowerCase(Locale.ROOT) | Validation, Summary and Filter |
+| Automatic grading of answers | The app records mistakes users have already identified. Checking answers would be a separate feature with a much larger scope. |
 
-# | Parse numeric IDs | Integer.parseInt(), Long.parseLong(), NumberFormatException | Review and loading |
+| Importing from websites or course platforms | Adds network access and platform-specific parsing to an app designed to work offline. |
 
-# | Split TSV rows while preserving empty fields | String.split("\\\\t", -1) | Loading |
+| Accounts and cloud sync | A local log does not need accounts, hosting or synchronization. |
 
-# | Read and write UTF-8 files | Files.readAllLines(), Files.newBufferedWriter(), StandardCharsets.UTF\_8 | Storage |
+| Graphical user interface | A terminal supports the planned workflow and keeps the implementation manageable. |
 
-# | Resolve the save directory | Path.toAbsolutePath().normalize().getParent() | Saving |
+| Database | A small local TSV file is sufficient for the expected data. |
 
-# | Create a temporary file and replace the saved file | Files.createTempFile(), Files.move() | Saving |
+| Deleting entries | Keeping entries preserves their history and avoids adding deletion and recovery rules. |
 
-# | Count and rank topics | HashMap, List.sort(), Comparator | Summary |
-
-# 
-
-# Saving will follow the PRD's temporary-file and replacement procedure, including its fallback when atomic moves are unsupported. Using library functions does not remove the need to handle errors.
-
-# 
-
-# \## Delete — Excluded Ideas
-
-# 
-
-# \*\*Neither important nor urgent for this release:\*\* these ideas add work without being necessary for the intended workflow.
-
-# 
-
-# | Idea | Reason for excluding it |
-
-# |---|---|
-
-# | Automatic grading of answers | The app records mistakes users have already identified. Checking answers would be a separate feature with a much larger scope. |
-
-# | Importing from websites or course platforms | Adds network access and platform-specific parsing to an app designed to work offline. |
-
-# | Accounts and cloud sync | A local log does not need accounts, hosting or synchronization. |
-
-# | Graphical user interface | A terminal supports the planned workflow and keeps the implementation manageable. |
-
-# | Database | A small local TSV file is sufficient for the expected data. |
-
-# | Deleting entries | Keeping entries preserves their history and avoids adding deletion and recovery rules. |
-
-# | Undo-review | Review is one-way in App v1.0, which keeps the status rules simple. |
-
+| Undo-review | Review is one-way in App v1.0, which keeps the status rules simple. |
